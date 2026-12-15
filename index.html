@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -87,20 +87,10 @@
           </div>
         </div>
 
-        <!-- Right: Moods, Care Actions & Chat -->
+        <!-- Right: Care Actions, Moods & Chat -->
         <div class="control-column">
-          <div class="panel-section">
-            <div class="panel-header">
-              <h2>摩卡的心情</h2>
-              <span class="panel-meta" id="mood-media-summary">共 255 個精選片段</span>
-            </div>
-            <div class="mood-grid" id="mood-selector" role="group" aria-label="切換摩卡心情">
-              <!-- Populated by app.js -->
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <div class="panel-header">
+          <div class="panel-section care-panel">
+            <div class="panel-header care-panel-header">
               <h2>陪摩卡玩一下</h2>
               <span class="panel-meta" id="care-status">心情正甜</span>
             </div>
@@ -125,6 +115,16 @@
                 <span class="care-label">哄睡覺</span>
                 <span class="care-desc">窩著休息</span>
               </button>
+            </div>
+          </div>
+
+          <div class="panel-section mood-panel">
+            <div class="panel-header">
+              <h2>摩卡的心情</h2>
+              <span class="panel-meta" id="mood-media-summary">共 255 個精選片段</span>
+            </div>
+            <div class="mood-grid" id="mood-selector" role="group" aria-label="切換摩卡心情">
+              <!-- Populated by app.js -->
             </div>
           </div>
 
