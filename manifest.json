@@ -1,0 +1,21 @@
+{
+  "name": "柴犬摩卡 Mocha Shiba",
+  "short_name": "柴犬摩卡",
+  "description": "柴犬摩卡專屬互動陪伴與精選回憶相簿",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5EE",
+  "theme_color": "#FAF5EE",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

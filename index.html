@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>柴犬摩卡 Mocha Shiba — 專屬陪伴與精選回憶</title>
+  <meta name="description" content="柴犬摩卡 Mocha Shiba 專屬互動陪伴網頁，收錄摩卡日常、開心、撒嬌、討零食、睡覺、興奮與委屈七種情緒的精選照片與影片。" />
+  <meta name="theme-color" content="#FAF5EE" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="回到柴犬摩卡首頁">
+        <img src="assets/icon-192.png" alt="柴犬摩卡頭像" class="brand-avatar" width="44" height="44" />
+        <div class="brand-text">
+          <h1 class="brand-title">柴犬摩卡</h1>
+          <span class="brand-sub">Mocha Shiba · 專屬陪伴小窩</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <button type="button" class="nav-btn is-active" data-view="companion" id="nav-companion">互動陪伴</button>
+        <button type="button" class="nav-btn" data-view="gallery" id="nav-gallery">精選相簿</button>
+        <button type="button" class="nav-btn nav-btn-frame" id="btn-open-frame" title="開啟數位相框模式">相框模式</button>
+      </nav>
+
+      <div class="header-stats" aria-label="與摩卡的互動紀錄">
+        <div class="stat-item" title="累計親密度">
+          <span class="stat-icon" aria-hidden="true">♥</span>
+          <span class="stat-value" id="stat-affection">0</span>
+        </div>
+        <div class="stat-item" title="已餵食零食次數">
+          <span class="stat-icon" aria-hidden="true">🦴</span>
+          <span class="stat-value" id="stat-treats">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="top">
+    <!-- Companion View -->
+    <section class="view-section is-active" id="companion-view" aria-label="摩卡互動陪伴">
+      <div class="companion-grid">
+        <!-- Left: Portrait Media Stage -->
+        <div class="stage-column">
+          <div class="portrait-card">
+            <div class="stage-frame" id="mocha-stage" role="button" tabindex="0" aria-label="輕點摩卡照片摸摸頭">
+              <img id="stage-image" class="stage-media" src="assets/media/happy_1.jpg" alt="柴犬摩卡" />
+              <video id="stage-video" class="stage-media is-hidden" playsinline autoplay loop muted preload="metadata"></video>
+
+              <div class="stage-top-bar">
+                <span class="mood-tag" id="stage-mood-tag">開心</span>
+                <div class="stage-top-actions">
+                  <button type="button" class="icon-chip" id="btn-toggle-mute" title="切換影片聲音" hidden aria-label="切換影片聲音">🔇</button>
+                  <button type="button" class="icon-chip" id="btn-stage-fav" title="加入我的最愛" aria-label="加入我的最愛">♡</button>
+                  <button type="button" class="icon-chip" id="btn-stage-expand" title="放大檢視" aria-label="放大檢視">⤢</button>
+                </div>
+              </div>
+
+              <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+
+              <div class="stage-bottom-bar">
+                <button type="button" class="stage-nav-btn" id="btn-prev-media" aria-label="上一張">‹</button>
+                <div class="stage-counter-group">
+                  <span class="media-kind-badge" id="stage-kind-badge">照片</span>
+                  <span class="stage-counter" id="stage-counter">1 / 9</span>
+                  <button type="button" class="stage-shuffle-btn" id="btn-shuffle-media" title="隨機換一張">隨機換一張</button>
+                </div>
+                <button type="button" class="stage-nav-btn" id="btn-next-media" aria-label="下一張">›</button>
+              </div>
+            </div>
+
+            <div class="speech-box" aria-live="polite">
+              <div class="speech-meta">
+                <span class="speech-speaker">摩卡說</span>
+                <span class="speech-hint">點照片可以摸摸牠喔</span>
+              </div>
+              <p class="speech-text" id="mocha-speech">汪！你回來啦～今天也想跟你待在一起！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Moods, Care Actions & Chat -->
+        <div class="control-column">
+          <div class="panel-section">
+            <div class="panel-header">
+              <h2>摩卡的心情</h2>
+              <span class="panel-meta" id="mood-media-summary">共 119 個精選片段</span>
+            </div>
+            <div class="mood-grid" id="mood-selector" role="group" aria-label="切換摩卡心情">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-header">
+              <h2>陪摩卡玩一下</h2>
+              <span class="panel-meta" id="care-status">心情正甜</span>
+            </div>
+            <div class="care-grid">
+              <button type="button" class="care-btn" data-action="pet" id="action-pet">
+                <span class="care-emoji" aria-hidden="true">🤚</span>
+                <span class="care-label">摸摸頭</span>
+                <span class="care-desc">撒嬌貼貼</span>
+              </button>
+              <button type="button" class="care-btn" data-action="snack" id="action-snack">
+                <span class="care-emoji" aria-hidden="true">🍖</span>
+                <span class="care-label">給肉乾</span>
+                <span class="care-desc">眼睛發亮</span>
+              </button>
+              <button type="button" class="care-btn" data-action="walk" id="action-walk">
+                <span class="care-emoji" aria-hidden="true">🦮</span>
+                <span class="care-label">去散步</span>
+                <span class="care-desc">超嗨出發</span>
+              </button>
+              <button type="button" class="care-btn" data-action="sleep" id="action-sleep">
+                <span class="care-emoji" aria-hidden="true">🌙</span>
+                <span class="care-label">哄睡覺</span>
+                <span class="care-desc">窩著休息</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-section chat-section">
+            <div class="panel-header">
+              <h2>跟摩卡說說話</h2>
+              <button type="button" class="text-link-btn" id="btn-clear-chat">清空對話</button>
+            </div>
+
+            <div class="chat-log" id="chat-log" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="quick-prompts" id="quick-prompts" aria-label="快速對話建議">
+              <button type="button" class="prompt-chip" data-prompt="摩卡乖乖，來摸摸頭">摩卡乖乖</button>
+              <button type="button" class="prompt-chip" data-prompt="想不想吃肉乾零食？">吃零食嗎？</button>
+              <button type="button" class="prompt-chip" data-prompt="等一下去散步好不好？">去散步嗎？</button>
+              <button type="button" class="prompt-chip" data-prompt="今天有點累，抱一下">今天好累</button>
+              <button type="button" class="prompt-chip" data-prompt="晚安摩卡，早點睡喔">晚安摩卡</button>
+              <button type="button" class="prompt-chip" data-prompt="對不起今天比較晚回家">對不起晚回家</button>
+            </div>
+
+            <form class="chat-form" id="chat-form">
+              <label for="chat-input" class="sr-only">輸入想對摩卡說的話</label>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="輸入想跟摩卡說的話，例如：想吃肉乾嗎？"
+                autocomplete="off"
+                maxlength="120"
+              />
+              <button type="submit" class="chat-submit" id="chat-submit">傳送</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery View -->
+    <section class="view-section" id="gallery-view" aria-label="摩卡精選相簿">
+      <div class="gallery-header">
+        <div>
+          <h2 class="gallery-title">摩卡精選回憶</h2>
+          <p class="gallery-subtitle" id="gallery-count-label">收錄 98 張照片與 21 段影片</p>
+        </div>
+        <div class="gallery-type-switch" role="group" aria-label="篩選媒體類型">
+          <button type="button" class="type-btn is-active" data-media-type="all">全部</button>
+          <button type="button" class="type-btn" data-media-type="image">照片</button>
+          <button type="button" class="type-btn" data-media-type="video">影片</button>
+        </div>
+      </div>
+
+      <div class="gallery-filters" id="gallery-filters" role="group" aria-label="依心情篩選相簿">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="gallery-empty is-hidden" id="gallery-empty">
+        <p>目前還沒有收藏的最愛片段喔！點選照片右上角的 ♡ 就可以收進最愛。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>柴犬摩卡 Mocha Shiba · 永遠在這裡陪著你</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox is-hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="媒體檢視器">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="mood-tag" id="lightbox-mood">開心</span>
+          <span class="lightbox-index" id="lightbox-index">1 / 67</span>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="icon-chip" id="btn-lightbox-fav" aria-label="加入我的最愛">♡</button>
+          <button type="button" class="icon-chip" id="btn-lightbox-close" aria-label="關閉檢視器">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow lightbox-prev" id="btn-lightbox-prev" aria-label="上一個">‹</button>
+        <img id="lightbox-img" class="lightbox-media" alt="柴犬摩卡" />
+        <video id="lightbox-video" class="lightbox-media is-hidden" controls playsinline autoplay loop></video>
+        <button type="button" class="lightbox-arrow lightbox-next" id="btn-lightbox-next" aria-label="下一個">›</button>
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Digital Photo Frame Overlay -->
+  <div class="frame-overlay is-hidden" id="frame-overlay" role="dialog" aria-modal="true" aria-label="摩卡數位相框模式">
+    <div class="frame-backdrop"></div>
+    <div class="frame-stage">
+      <img id="frame-img" class="frame-media" alt="柴犬摩卡數位相框" />
+      <video id="frame-video" class="frame-media is-hidden" playsinline autoplay loop muted></video>
+      <div class="frame-top-controls">
+        <span class="frame-clock" id="frame-clock">12:00</span>
+        <div class="frame-btn-group">
+          <button type="button" class="frame-ctrl-btn" id="btn-frame-source">全部精選</button>
+          <button type="button" class="frame-ctrl-btn" id="btn-frame-pause">暫停</button>
+          <button type="button" class="frame-ctrl-btn" id="btn-frame-next">下一張</button>
+          <button type="button" class="frame-ctrl-btn" id="btn-frame-close">離開相框</button>
+        </div>
+      </div>
+      <div class="frame-bottom-caption">
+        <span class="mood-tag" id="frame-mood-tag">日常</span>
+        <p id="frame-caption-text">摩卡靜靜陪在你身邊</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+{
+  "default": [
+    {
+      "file": "assets/media/default_1.jpg",
+      "name": "default_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_1.mp4",
+      "name": "default_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/default_2.jpg",
+      "name": "default_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_2.mp4",
+      "name": "default_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/default_3.jpg",
+      "name": "default_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_3.mp4",
+      "name": "default_3.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/default_4.jpg",
+      "name": "default_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_4.mp4",
+      "name": "default_4.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/default_5.jpg",
+      "name": "default_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_6.jpg",
+      "name": "default_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_7.jpg",
+      "name": "default_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_8.jpg",
+      "name": "default_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_9.jpg",
+      "name": "default_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_10.jpg",
+      "name": "default_10.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_11.jpg",
+      "name": "default_11.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_12.jpg",
+      "name": "default_12.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_13.jpg",
+      "name": "default_13.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_14.jpg",
+      "name": "default_14.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_15.jpg",
+      "name": "default_15.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_16.jpg",
+      "name": "default_16.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/default_17.jpg",
+      "name": "default_17.jpg",
+      "type": "image"
+    }
+  ],
+  "happy": [
+    {
+      "file": "assets/media/happy_1.jpg",
+      "name": "happy_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_1.mp4",
+      "name": "happy_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/happy_2.jpg",
+      "name": "happy_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_2.mp4",
+      "name": "happy_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/happy_3.jpg",
+      "name": "happy_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_4.jpg",
+      "name": "happy_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_5.jpg",
+      "name": "happy_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_6.jpg",
+      "name": "happy_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_7.jpg",
+      "name": "happy_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_8.jpg",
+      "name": "happy_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_9.jpg",
+      "name": "happy_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_10.jpg",
+      "name": "happy_10.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_11.jpg",
+      "name": "happy_11.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_12.jpg",
+      "name": "happy_12.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/happy_13.jpg",
+      "name": "happy_13.jpg",
+      "type": "image"
+    }
+  ],
+  "clingy": [
+    {
+      "file": "assets/media/clingy_1.jpg",
+      "name": "clingy_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_1.mp4",
+      "name": "clingy_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/clingy_2.jpg",
+      "name": "clingy_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_2.mp4",
+      "name": "clingy_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/clingy_3.jpg",
+      "name": "clingy_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_3.mp4",
+      "name": "clingy_3.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/clingy_4.jpg",
+      "name": "clingy_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_5.jpg",
+      "name": "clingy_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_6.jpg",
+      "name": "clingy_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_7.jpg",
+      "name": "clingy_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_8.jpg",
+      "name": "clingy_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_9.jpg",
+      "name": "clingy_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/clingy_10.jpg",
+      "name": "clingy_10.jpg",
+      "type": "image"
+    }
+  ],
+  "snack": [
+    {
+      "file": "assets/media/snack_1.jpg",
+      "name": "snack_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_1.mp4",
+      "name": "snack_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/snack_2.jpg",
+      "name": "snack_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_2.mp4",
+      "name": "snack_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/snack_3.jpg",
+      "name": "snack_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_3.mp4",
+      "name": "snack_3.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/snack_4.jpg",
+      "name": "snack_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_4.mp4",
+      "name": "snack_4.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/snack_5.jpg",
+      "name": "snack_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_6.jpg",
+      "name": "snack_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_7.jpg",
+      "name": "snack_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_8.jpg",
+      "name": "snack_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/snack_9.jpg",
+      "name": "snack_9.jpg",
+      "type": "image"
+    }
+  ],
+  "sleepy": [
+    {
+      "file": "assets/media/sleepy_1.jpg",
+      "name": "sleepy_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_1.mp4",
+      "name": "sleepy_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/sleepy_2.jpg",
+      "name": "sleepy_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_2.mp4",
+      "name": "sleepy_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/sleepy_3.jpg",
+      "name": "sleepy_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_3.mp4",
+      "name": "sleepy_3.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/sleepy_4.jpg",
+      "name": "sleepy_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_5.jpg",
+      "name": "sleepy_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_6.jpg",
+      "name": "sleepy_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_7.jpg",
+      "name": "sleepy_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_8.jpg",
+      "name": "sleepy_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_9.jpg",
+      "name": "sleepy_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_10.jpg",
+      "name": "sleepy_10.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_11.jpg",
+      "name": "sleepy_11.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_12.jpg",
+      "name": "sleepy_12.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_13.jpg",
+      "name": "sleepy_13.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_14.jpg",
+      "name": "sleepy_14.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_15.jpg",
+      "name": "sleepy_15.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_16.jpg",
+      "name": "sleepy_16.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sleepy_17.jpg",
+      "name": "sleepy_17.jpg",
+      "type": "image"
+    }
+  ],
+  "excited": [
+    {
+      "file": "assets/media/excited_1.jpg",
+      "name": "excited_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_1.mp4",
+      "name": "excited_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/excited_2.jpg",
+      "name": "excited_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_2.mp4",
+      "name": "excited_2.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/excited_3.jpg",
+      "name": "excited_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_3.mp4",
+      "name": "excited_3.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/excited_4.jpg",
+      "name": "excited_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_4.mp4",
+      "name": "excited_4.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/excited_5.jpg",
+      "name": "excited_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_6.jpg",
+      "name": "excited_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_7.jpg",
+      "name": "excited_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_8.jpg",
+      "name": "excited_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_9.jpg",
+      "name": "excited_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_10.jpg",
+      "name": "excited_10.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_11.jpg",
+      "name": "excited_11.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_12.jpg",
+      "name": "excited_12.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_13.jpg",
+      "name": "excited_13.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_14.jpg",
+      "name": "excited_14.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_15.jpg",
+      "name": "excited_15.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/excited_16.jpg",
+      "name": "excited_16.jpg",
+      "type": "image"
+    }
+  ],
+  "sad": [
+    {
+      "file": "assets/media/sad_1.jpg",
+      "name": "sad_1.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_1.mp4",
+      "name": "sad_1.mp4",
+      "type": "video"
+    },
+    {
+      "file": "assets/media/sad_2.jpg",
+      "name": "sad_2.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_3.jpg",
+      "name": "sad_3.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_4.jpg",
+      "name": "sad_4.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_5.jpg",
+      "name": "sad_5.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_6.jpg",
+      "name": "sad_6.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_7.jpg",
+      "name": "sad_7.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_8.jpg",
+      "name": "sad_8.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_9.jpg",
+      "name": "sad_9.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_10.jpg",
+      "name": "sad_10.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_11.jpg",
+      "name": "sad_11.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_12.jpg",
+      "name": "sad_12.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_13.jpg",
+      "name": "sad_13.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_14.jpg",
+      "name": "sad_14.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_15.jpg",
+      "name": "sad_15.jpg",
+      "type": "image"
+    },
+    {
+      "file": "assets/media/sad_16.jpg",
+      "name": "sad_16.jpg",
+      "type": "image"
+    }
+  ]
+}
