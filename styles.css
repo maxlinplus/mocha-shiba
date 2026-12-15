@@ -44,7 +44,6 @@
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 body {
@@ -60,7 +59,6 @@ body {
   line-height: 1.6;
   display: flex;
   flex-direction: column;
-  overflow-x: clip;
 }
 
 button,
@@ -71,6 +69,7 @@ input {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .sr-only {
@@ -294,6 +293,7 @@ button {
   top: 12px;
   left: 12px;
   right: 12px;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -353,6 +353,7 @@ button {
   left: 12px;
   right: 12px;
   bottom: 12px;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1110,6 +1111,7 @@ button {
 
 @media (max-width: 640px) {
   .site-header {
+    position: static;
     padding-top: env(safe-area-inset-top);
   }
 
@@ -1157,23 +1159,24 @@ button {
 
   .nav-btn {
     flex: 1;
-    padding: 6px 8px;
+    padding: 7px 8px;
     font-size: 0.84rem;
     white-space: nowrap;
   }
 
   .main-container {
-    padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+    padding: 10px 12px calc(40px + env(safe-area-inset-bottom));
+    overflow-x: clip;
   }
 
   .portrait-card {
-    padding: 10px 10px 12px;
+    padding: 10px;
     border-radius: 20px;
   }
 
   .stage-frame {
     aspect-ratio: 4 / 5;
-    max-height: 54svh;
+    max-height: 44svh;
     border-radius: 14px;
   }
 
@@ -1213,62 +1216,67 @@ button {
   }
 
   .speech-box {
-    margin-top: 10px;
-    padding: 11px 13px;
+    margin-top: 8px;
+    padding: 9px 12px;
   }
 
   .speech-text {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .control-column {
-    gap: 12px;
+    gap: 10px;
   }
 
   .panel-section {
-    padding: 14px;
+    padding: 12px 13px;
     border-radius: 18px;
   }
 
   .panel-header {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .panel-header h2 {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
-  /* Horizontal swipeable mood strip on mobile */
+  /* Show ALL 7 mood buttons wrapped neatly so none are hidden off-screen */
   .mood-grid {
     display: flex;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    padding-bottom: 2px;
-  }
-
-  .mood-grid::-webkit-scrollbar,
-  .quick-prompts::-webkit-scrollbar,
-  .gallery-filters::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 7px;
   }
 
   .mood-btn {
-    flex: 0 0 auto;
-    padding: 8px 12px;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 11px;
     white-space: nowrap;
+  }
+
+  .mood-btn-left {
+    gap: 5px;
+    font-size: 0.84rem;
+  }
+
+  .mood-btn-count {
+    font-size: 0.72rem;
   }
 
   /* Single compact 4-button care row on mobile */
   .care-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    gap: 7px;
   }
 
   .care-btn {
     padding: 10px 4px;
     border-radius: 13px;
+    min-height: 60px;
+    justify-content: center;
   }
 
   .care-emoji {
@@ -1284,18 +1292,17 @@ button {
     display: none;
   }
 
-  /* Compact horizontal quick prompts + iOS no-zoom 16px chat input */
+  /* Wrap quick prompts cleanly so every chip is visible and tappable */
   .quick-prompts {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .prompt-chip {
-    flex: 0 0 auto;
     white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 0.78rem;
   }
 
   .chat-log {
@@ -1328,24 +1335,25 @@ button {
   }
 
   .gallery-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 14px;
-    padding-bottom: 2px;
   }
 
   .filter-pill {
-    flex: 0 0 auto;
     white-space: nowrap;
-    padding: 6px 12px;
-    font-size: 0.82rem;
+    padding: 6px 11px;
+    font-size: 0.8rem;
   }
 
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .site-footer {
+    padding: 12px 16px calc(44px + env(safe-area-inset-bottom));
   }
 
   /* Mobile Lightbox & Frame */
@@ -1378,7 +1386,7 @@ button {
   }
 
   .frame-bottom-caption {
-    bottom: calc(14px + env(safe-area-inset-bottom));
+    bottom: calc(20px + env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
   }
