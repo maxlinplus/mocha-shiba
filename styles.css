@@ -184,6 +184,13 @@ button {
   color: var(--accent-mocha);
 }
 
+.nav-btn-live {
+  text-decoration: none;
+  text-align: center;
+  color: var(--accent-mocha);
+  font-weight: 600;
+}
+
 .header-stats {
   display: inline-flex;
   align-items: center;
@@ -1182,8 +1189,8 @@ button {
 
   .nav-btn {
     flex: 1;
-    padding: 7px 8px;
-    font-size: 0.84rem;
+    padding: 7px 4px;
+    font-size: 0.78rem;
     white-space: nowrap;
   }
 

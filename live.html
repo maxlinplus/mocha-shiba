@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>擬真動態摩卡 · Mocha Live</title>
+  <meta name="description" content="柴犬摩卡擬真互動動畫版：會自然呼吸、眨眼、歪頭、飛機耳撒嬌、握手、吃肉乾與玩球的擬真摩卡。" />
+  <meta name="theme-color" content="#FAF5EE" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="live.css?v=1" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="assets/live/idle.jpg" alt="擬真柴犬摩卡" class="brand-avatar" width="42" height="42" />
+        <div class="brand-text">
+          <h1 class="brand-title">擬真動態摩卡</h1>
+          <span class="brand-sub">Mocha Live · 呼吸眨眼互動小窩</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="index.html" class="back-link-btn" id="btn-back-album">📸 真實相簿版</a>
+        <button type="button" class="sound-btn" id="btn-sound" aria-label="切換互動音效" title="切換互動音效">🔇</button>
+        <div class="stat-pill" title="親密度">
+          <span aria-hidden="true">♥</span>
+          <span id="live-affection">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="live-main">
+    <div class="live-layout">
+      <!-- Top on mobile, Right-top on desktop: Choreographed Action Bar -->
+      <section class="action-bar-card" aria-label="互動動作">
+        <div class="action-bar-header">
+          <h2>跟摩卡互動</h2>
+          <span class="live-status-text" id="live-status-text">自然呼吸中 · 輕撫摩卡的頭試試看</span>
+        </div>
+        <div class="action-grid">
+          <button type="button" class="live-action-btn" data-action="pet" id="act-pet">
+            <span class="act-emoji" aria-hidden="true">🤚</span>
+            <span class="act-label">摸摸頭</span>
+          </button>
+          <button type="button" class="live-action-btn" data-action="snack" id="act-snack">
+            <span class="act-emoji" aria-hidden="true">🍖</span>
+            <span class="act-label">餵肉乾</span>
+          </button>
+          <button type="button" class="live-action-btn" data-action="paw" id="act-paw">
+            <span class="act-emoji" aria-hidden="true">🐾</span>
+            <span class="act-label">握手手</span>
+          </button>
+          <button type="button" class="live-action-btn" data-action="play" id="act-play">
+            <span class="act-emoji" aria-hidden="true">🎾</span>
+            <span class="act-label">丟球玩</span>
+          </button>
+          <button type="button" class="live-action-btn" data-action="sleep" id="act-sleep">
+            <span class="act-emoji" aria-hidden="true">🌙</span>
+            <span class="act-label">哄睡覺</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Center Living Animated Stage -->
+      <section class="stage-card" aria-label="擬真動態摩卡互動畫面">
+        <div class="live-stage" id="live-stage" role="application" aria-label="用手指或滑鼠輕撫摩卡的頭，或輕點互動">
+          <div class="mocha-rig" id="mocha-rig">
+            <!-- Stacked preloaded photorealistic frames for zero-flicker living transitions -->
+            <img class="frame-layer is-visible" data-frame="idle" src="assets/live/idle.jpg" alt="柴犬摩卡坐姿日常" />
+            <img class="frame-layer" data-frame="blink" src="assets/live/blink.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="happy" src="assets/live/happy.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="pet" src="assets/live/pet.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="snack" src="assets/live/snack.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="eat" src="assets/live/eat.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="excited" src="assets/live/excited.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="play" src="assets/live/play.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="tilt" src="assets/live/tilt.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="sad" src="assets/live/sad.jpg" alt="" aria-hidden="true" />
+            <img class="frame-layer" data-frame="sleepy" src="assets/live/sleepy.jpg" alt="" aria-hidden="true" />
+          </div>
+
+          <!-- Warm twilight lighting overlay for nap mode -->
+          <div class="lighting-overlay" id="lighting-overlay" aria-hidden="true"></div>
+
+          <!-- Flying props (jerky treat / red ball) -->
+          <div class="prop-layer" id="prop-layer" aria-hidden="true"></div>
+
+          <!-- Floating hearts, paws, sparkles, Zzz -->
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+          <!-- Top subtle HUD badge -->
+          <div class="stage-hud-top">
+            <span class="state-badge" id="state-badge">🐕 專心看著你</span>
+            <span class="pet-hint-badge" id="pet-hint-badge">滑動撫摸摩卡</span>
+          </div>
+
+          <!-- Paw tap hotspot active when shaking paw -->
+          <button type="button" class="paw-hotspot is-hidden" id="paw-hotspot" aria-label="握摩卡的小手">
+            <span>點這裡握手！</span>
+          </button>
+        </div>
+
+        <div class="speech-strip" aria-live="polite">
+          <span class="speech-tag">摩卡</span>
+          <p class="speech-line" id="live-speech">汪～我在這裡看著你喔，直接滑動畫面摸摸我的頭吧！</p>
+        </div>
+      </section>
+
+      <!-- Expression Hold Switcher & Chat -->
+      <section class="side-panel" aria-label="表情切換與對話">
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <h2>切換表情定格</h2>
+            <button type="button" class="mini-reset-btn" id="btn-auto-mode">回到自然互動</button>
+          </div>
+          <div class="expr-pills" id="expr-pills" role="group" aria-label="直接切換擬真表情">
+            <button type="button" class="expr-pill is-active" data-expr="idle">🐕 日常</button>
+            <button type="button" class="expr-pill" data-expr="tilt">🤨 歪頭</button>
+            <button type="button" class="expr-pill" data-expr="happy">😊 開心笑</button>
+            <button type="button" class="expr-pill" data-expr="pet">🥰 飛機耳</button>
+            <button type="button" class="expr-pill" data-expr="snack">😋 舔鼻子</button>
+            <button type="button" class="expr-pill" data-expr="eat">🍖 咬肉乾</button>
+            <button type="button" class="expr-pill" data-expr="excited">🐾 舉手</button>
+            <button type="button" class="expr-pill" data-expr="play">🎾 玩球趴</button>
+            <button type="button" class="expr-pill" data-expr="sad">🥹 委屈</button>
+            <button type="button" class="expr-pill" data-expr="sleepy">💤 蜷睡</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <h2>跟動態摩卡說話</h2>
+            <span class="panel-sub-note">摩卡會歪頭聽你說並做出反應</span>
+          </div>
+          <div class="chat-bubbles" id="live-chat-log" aria-live="polite"></div>
+          <div class="quick-chips">
+            <button type="button" class="q-chip" data-msg="摩卡乖乖，摸摸頭">摩卡乖乖</button>
+            <button type="button" class="q-chip" data-msg="吃肉乾囉！">吃肉乾囉！</button>
+            <button type="button" class="q-chip" data-msg="握手手！">握手手！</button>
+            <button type="button" class="q-chip" data-msg="來丟球玩吧！">丟球玩！</button>
+            <button type="button" class="q-chip" data-msg="晚安摩卡，乖乖睡覺">晚安睡覺</button>
+            <button type="button" class="q-chip" data-msg="對不起今天比較晚回來">對不起晚回來</button>
+          </div>
+          <form class="chat-form" id="live-chat-form">
+            <label for="live-chat-input" class="sr-only">輸入想對摩卡說的話</label>
+            <input type="text" id="live-chat-input" class="chat-input" placeholder="跟摩卡說句話，例如：握手、吃肉乾、晚安⋯⋯" maxlength="100" autocomplete="off" />
+            <button type="submit" class="chat-send-btn">傳送</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="live-footer">
+    <p>擬真動態摩卡 Mocha Live · <a href="index.html">切換回 255 張真實相簿版</a></p>
+  </footer>
+
+  <script src="live.js?v=1" defer></script>
+</body>
+</html>
