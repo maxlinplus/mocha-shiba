@@ -1,107 +1,63 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'mocha_live_state_v1';
+  const STORAGE_KEY = 'mocha_live_video_v3';
 
-  const FRAMES = {
-    idle:    { badge: '🐕 專心看著你', breathRate: 2.8, breathAmp: 0.0085 },
-    blink:   { badge: '🐕 專心看著你', breathRate: 2.8, breathAmp: 0.0085 },
-    happy:   { badge: '😊 超開心笑',   breathRate: 1.55, breathAmp: 0.012 },
-    pet:     { badge: '🥰 舒服飛機耳', breathRate: 2.4, breathAmp: 0.0095 },
-    snack:   { badge: '😋 舔鼻等肉乾', breathRate: 1.9, breathAmp: 0.010 },
-    eat:     { badge: '🍖 啊姆咬肉乾', breathRate: 1.4, breathAmp: 0.011 },
-    excited: { badge: '🐾 舉手握手！', breathRate: 1.45, breathAmp: 0.012 },
-    play:    { badge: '🎾 預備接球！', breathRate: 1.35, breathAmp: 0.013 },
-    tilt:    { badge: '🤨 歪頭認真聽', breathRate: 2.6, breathAmp: 0.0085 },
-    sad:     { badge: '🥹 垂耳求抱抱', breathRate: 3.1, breathAmp: 0.0075 },
-    sleepy:  { badge: '💤 捲成柴犬糰', breathRate: 4.4, breathAmp: 0.011 }
-  };
-
-  const EXPR_SPEECH = {
-    idle: '摩卡坐得直挺挺的，專心看著你喔！',
-    tilt: '嗯？歪頭認真聽你說話中⋯⋯汪！',
-    happy: '嘿嘿！看到你我就忍不住裂嘴笑出來了～',
-    pet: '飛機耳開起來～摸摸頭跟下巴最舒服了！',
-    snack: '舔舔鼻子～我聞到肉乾的香味了對不對！？',
-    eat: '啊姆啊姆！這塊雞肉乾超級好吃！',
-    excited: '汪！快點握我的小手手！',
-    play: '紅球準備好了！快丟出去讓我去追～',
-    sad: '耳朵垂下來了⋯⋯你快來摸摸我嘛⋯⋯',
-    sleepy: '呼⋯⋯捲在墊子上好溫暖，先瞇一下下喔⋯⋯ZzZ'
+  const CLIPS = {
+    idle:  { badge: '🐕 陽光客廳陪伴中', loop: true },
+    pet:   { badge: '🥰 舒服開飛機耳',   loop: false },
+    happy: { badge: '😊 開心喘氣大笑',   loop: false },
+    eat:   { badge: '🍖 啊姆咬雞肉乾',   loop: false },
+    sad:   { badge: '🥹 垂耳求抱抱',     loop: false },
+    sleep: { badge: '🌙 捲在墊上熟睡中', loop: true }
   };
 
   const state = {
-    frame: 'idle',
-    holdExpr: null,
-    soundOn: false,
+    current: 'idle',
     affection: 15,
-    isPetting: false,
-    petSway: 0,
-    tiltX: 0,
-    tiltY: 0,
-    bounceBoost: 0,
-    chewPhase: 0,
-    isChewing: false,
+    soundOn: false,
     audioCtx: null,
-    seqTimers: [],
-    blinkTimer: null,
-    ambientTimer: null,
     zzzTimer: null,
     chat: []
   };
 
   const $ = (id) => document.getElementById(id);
   const el = {
-    stage: $('live-stage'),
-    rig: $('mocha-rig'),
-    frames: document.querySelectorAll('.frame-layer'),
-    propLayer: $('prop-layer'),
+    stage: $('video-stage'),
+    videos: document.querySelectorAll('.clip-video'),
+    atmoCanvas: $('atmo-canvas'),
     fxLayer: $('fx-layer'),
     stateBadge: $('state-badge'),
-    petHintBadge: $('pet-hint-badge'),
-    pawHotspot: $('paw-hotspot'),
+    hintBadge: $('hint-badge'),
     speech: $('live-speech'),
     statusText: $('live-status-text'),
     affection: $('live-affection'),
     soundBtn: $('btn-sound'),
-    actionBtns: document.querySelectorAll('.live-action-btn'),
-    exprPills: document.querySelectorAll('.expr-pill'),
-    autoBtn: $('btn-auto-mode'),
+    actBtns: document.querySelectorAll('.live-action-btn'),
     chatLog: $('live-chat-log'),
     chatForm: $('live-chat-form'),
     chatInput: $('live-chat-input'),
     quickChips: document.querySelectorAll('.q-chip')
   };
 
-  const frameEls = Object.fromEntries(Array.from(el.frames).map((img) => [img.dataset.frame, img]));
-
-  function pick(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
+  const vidMap = Object.fromEntries(Array.from(el.videos).map((v) => [v.dataset.clip, v]));
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   function loadSaved() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const d = JSON.parse(raw);
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (typeof d.affection === 'number') state.affection = d.affection;
     } catch (_) {}
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ affection: state.affection }));
-    } catch (_) {}
-  }
-
-  function addAffection(delta = 1) {
-    state.affection += delta;
     el.affection.textContent = String(state.affection);
-    saveState();
   }
 
-  // Gentle synthesized Web Audio cues (no external audio assets needed)
-  function playTone(type) {
+  function addAffection(n = 1) {
+    state.affection += n;
+    el.affection.textContent = String(state.affection);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ affection: state.affection })); } catch (_) {}
+  }
+
+  function playCue(kind) {
     if (!state.soundOn) return;
     try {
       if (!state.audioCtx) {
@@ -111,484 +67,259 @@
       }
       const ctx = state.audioCtx;
       if (ctx.state === 'suspended') ctx.resume();
-
       const now = ctx.currentTime;
-      const beep = (freq, start, dur, vol = 0.08, wave = 'sine') => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = wave;
-        osc.frequency.setValueAtTime(freq, now + start);
-        gain.gain.setValueAtTime(0.001, now + start);
-        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + start);
-        osc.stop(now + start + dur + 0.02);
+      const tone = (freq, start, dur, vol = 0.055, wave = 'sine') => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = wave;
+        o.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.001, now + start);
+        g.gain.exponentialRampToValueAtTime(vol, now + start + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + start); o.stop(now + start + dur + 0.02);
       };
-
-      if (type === 'pet') {
-        beep(523.25, 0, 0.14, 0.06);
-        beep(659.25, 0.09, 0.18, 0.06);
-      } else if (type === 'crunch') {
-        beep(310, 0, 0.07, 0.07, 'triangle');
-        beep(440, 0.12, 0.07, 0.06, 'triangle');
-        beep(360, 0.24, 0.08, 0.06, 'triangle');
-      } else if (type === 'happy') {
-        beep(587.33, 0, 0.11, 0.07);
-        beep(783.99, 0.08, 0.16, 0.07);
-      } else if (type === 'sleep') {
-        beep(392.0, 0, 0.25, 0.05);
-        beep(329.63, 0.18, 0.35, 0.045);
-      } else if (type === 'boop') {
-        beep(660, 0, 0.09, 0.06);
-      }
+      if (kind === 'pet')   { tone(523, 0, 0.14); tone(659, 0.09, 0.18); }
+      if (kind === 'happy') { tone(587, 0, 0.11); tone(784, 0.08, 0.16); }
+      if (kind === 'eat')   { tone(300, 0.65, 0.07, 0.06, 'triangle'); tone(420, 0.78, 0.07, 0.05, 'triangle'); tone(350, 0.92, 0.08, 0.05, 'triangle'); }
+      if (kind === 'sleep') { tone(392, 0, 0.24, 0.045); tone(330, 0.16, 0.34, 0.04); }
     } catch (_) {}
   }
 
-  function clearSequences() {
-    state.seqTimers.forEach((id) => clearTimeout(id));
-    state.seqTimers = [];
-    state.isChewing = false;
-    el.pawHotspot.classList.add('is-hidden');
-  }
-
-  function schedule(fn, ms) {
-    const id = setTimeout(fn, ms);
-    state.seqTimers.push(id);
-    return id;
-  }
-
-  function setFrame(name, options = {}) {
-    if (!frameEls[name]) return;
-    state.frame = name;
-
-    Object.entries(frameEls).forEach(([k, img]) => {
-      img.classList.toggle('is-visible', k === name);
-    });
-
-    const info = FRAMES[name];
-    if (name !== 'blink') {
-      el.stateBadge.textContent = info.badge;
-      el.exprPills.forEach((p) => p.classList.toggle('is-active', p.dataset.expr === name));
-    }
-
-    const sleeping = name === 'sleepy';
-    el.stage.classList.toggle('is-sleeping', sleeping);
-    if (sleeping) {
-      startZzzLoop();
-    } else {
-      stopZzzLoop();
-    }
-
-    if (options.speech) {
-      el.speech.textContent = options.speech;
-    }
-    if (options.status) {
-      el.statusText.textContent = options.status;
-    }
-    if (options.bounce) {
-      state.bounceBoost = 1;
-    }
-  }
-
-  function spawnFx(emojis, xPct, yPct, count = 4) {
+  function spawnFx(emojis, xPct = 50, yPct = 36, count = 4) {
     for (let i = 0; i < count; i++) {
-      const span = document.createElement('span');
-      span.className = 'fx-particle';
-      span.textContent = pick(emojis);
-      const x = (typeof xPct === 'number' ? xPct : 50) + (Math.random() - 0.5) * 26;
-      const y = (typeof yPct === 'number' ? yPct : 42) + (Math.random() - 0.5) * 14;
-      span.style.left = `${Math.max(12, Math.min(88, x))}%`;
-      span.style.top = `${Math.max(15, Math.min(78, y))}%`;
-      span.style.animationDelay = `${i * 75}ms`;
-      el.fxLayer.appendChild(span);
-      setTimeout(() => span.remove(), 1200);
+      const s = document.createElement('span');
+      s.className = 'fx-float';
+      s.textContent = pick(emojis);
+      const x = Math.max(12, Math.min(88, xPct + (Math.random() - 0.5) * 26));
+      const y = Math.max(16, Math.min(78, yPct + (Math.random() - 0.5) * 14));
+      s.style.left = `${x}%`;
+      s.style.top = `${y}%`;
+      s.style.animationDelay = `${i * 80}ms`;
+      el.fxLayer.appendChild(s);
+      setTimeout(() => s.remove(), 1250);
     }
   }
 
-  function startZzzLoop() {
+  function startZzz() {
     if (state.zzzTimer) return;
     const emit = () => {
-      if (state.frame !== 'sleepy') return;
+      if (state.current !== 'sleep') return;
       const s = document.createElement('span');
-      s.className = 'zzz-particle';
+      s.className = 'fx-zzz';
       s.textContent = pick(['Z', 'Zz', 'ZzZ']);
       s.style.left = `${34 + Math.random() * 14}%`;
-      s.style.top = `${58 + Math.random() * 6}%`;
-      s.style.fontSize = `${1 + Math.random() * 0.45}rem`;
+      s.style.top = `${56 + Math.random() * 6}%`;
+      s.style.fontSize = `${1 + Math.random() * 0.4}rem`;
       el.fxLayer.appendChild(s);
-      setTimeout(() => s.remove(), 2700);
+      setTimeout(() => s.remove(), 2500);
     };
     emit();
     state.zzzTimer = setInterval(emit, 1500);
   }
 
-  function stopZzzLoop() {
+  function stopZzz() {
     clearInterval(state.zzzTimer);
     state.zzzTimer = null;
   }
 
-  // Natural automatic eye blinking while in idle
-  function scheduleBlink() {
-    clearTimeout(state.blinkTimer);
-    const delay = 2600 + Math.random() * 2800;
-    state.blinkTimer = setTimeout(() => {
-      if (state.frame === 'idle' && !state.isPetting && !state.holdExpr) {
-        frameEls.blink.classList.add('is-visible');
-        setTimeout(() => {
-          frameEls.blink.classList.remove('is-visible');
-          // Occasional cute double-blink
-          if (Math.random() < 0.22 && state.frame === 'idle') {
-            setTimeout(() => {
-              if (state.frame === 'idle') {
-                frameEls.blink.classList.add('is-visible');
-                setTimeout(() => frameEls.blink.classList.remove('is-visible'), 120);
-              }
-            }, 170);
-          }
-        }, 135);
-      }
-      scheduleBlink();
-    }, delay);
-  }
+  function playClip(name, options = {}) {
+    const target = vidMap[name];
+    if (!target) return;
 
-  // Occasional spontaneous curious head-tilt so Mocha feels genuinely alive
-  function scheduleAmbientLife() {
-    clearTimeout(state.ambientTimer);
-    const delay = 7500 + Math.random() * 6500;
-    state.ambientTimer = setTimeout(() => {
-      if (state.frame === 'idle' && !state.isPetting && !state.holdExpr) {
-        setFrame('tilt', { status: '好奇地歪歪頭看著你' });
-        schedule(() => {
-          if (state.frame === 'tilt' && !state.holdExpr && !state.isPetting) {
-            setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-          }
-        }, 2200);
-      }
-      scheduleAmbientLife();
-    }, delay);
-  }
+    state.current = name;
+    el.stateBadge.textContent = CLIPS[name].badge;
+    el.stage.classList.toggle('is-sleeping', name === 'sleep');
+    el.hintBadge.textContent = name === 'sleep' ? '輕點畫面叫醒摩卡' : '輕撫或點一下摸頭';
 
-  // 60 FPS continuous living breathing, chewing, swaying & parallax loop
-  let startTime = performance.now();
-  function animationLoop(now) {
-    const t = (now - startTime) / 1000;
-    const cfg = FRAMES[state.frame] || FRAMES.idle;
+    if (name === 'sleep') startZzz();
+    else stopZzz();
 
-    // Breathing oscillation anchored at bottom mat
-    const breath = Math.sin((t * Math.PI * 2) / cfg.breathRate);
-    const scaleY = 1 + breath * cfg.breathAmp;
-    const scaleX = 1 - breath * (cfg.breathAmp * 0.25);
+    el.actBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.act === name);
+    });
 
-    // Decay bounce boost smoothly
-    state.bounceBoost *= 0.88;
-    const bounceY = -Math.sin(state.bounceBoost * Math.PI) * 9;
+    if (options.speech) el.speech.textContent = options.speech;
 
-    // Gentle rhythmic chewing bob while munching jerky
-    let chewScaleY = 0;
-    let chewRot = 0;
-    if (state.isChewing) {
-      chewScaleY = Math.sin(t * 17) * 0.008;
-      chewRot = Math.sin(t * 8.5) * 1.1;
+    // Reset non-looping clips to frame 0 (exact idle anchor frame!) for seamless handoff
+    if (!CLIPS[name].loop) {
+      try { target.currentTime = 0; } catch (_) {}
     }
 
-    // Smooth pet sway decay
-    state.petSway *= 0.9;
-    const petRot = state.petSway * 2.4;
+    target.play().catch(() => {});
 
-    // Playful happy wiggle when playing ball or excited
-    let playfulRot = 0;
-    if (state.frame === 'play') {
-      playfulRot = Math.sin(t * 7.5) * 1.4;
-    } else if (state.frame === 'pet') {
-      playfulRot = Math.sin(t * 3.4) * 1.2 + petRot;
-    }
-
-    // Subtle parallax translation
-    const tx = state.tiltX * 5;
-    const ty = state.tiltY * 3 + bounceY;
-
-    el.rig.style.transform =
-      `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) ` +
-      `scale(${scaleX.toFixed(4)}, ${(scaleY + chewScaleY).toFixed(4)}) ` +
-      `rotate(${(chewRot + playfulRot + state.tiltX * 0.7).toFixed(2)}deg)`;
-
-    requestAnimationFrame(animationLoop);
+    // Crossfade cleanly over 200ms while keeping idle_loop alive underneath
+    Object.entries(vidMap).forEach(([k, v]) => {
+      if (k === name) {
+        v.classList.add('is-active');
+      } else {
+        v.classList.remove('is-active');
+        if (k !== 'idle') {
+          setTimeout(() => {
+            if (state.current !== k) v.pause();
+          }, 260);
+        }
+      }
+    });
   }
 
-  // Choreographed Multi-Step Actions
-  function runAction(action) {
-    clearSequences();
-    state.holdExpr = null;
-    el.actionBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.action === action));
-
-    if (action === 'pet') {
-      addAffection(1);
-      playTone('pet');
-      const line = pick([
-        '呼嚕呼嚕～飛機耳開起來！你摸頭的力道剛剛好～',
-        '眼睛瞇起來了！再多幫摩卡抓兩下下巴嘛～',
-        '被你摸摸頭最幸福了，摩卡整個融化了～'
-      ]);
-      setFrame('pet', { speech: line, status: '正享受你的摸摸頭', bounce: true });
-      spawnFx(['♥', '✨', '🐾'], 50, 32, 5);
-      schedule(() => {
-        setFrame('happy', { status: '摸完超開心！' });
-        spawnFx(['♥'], 50, 34, 2);
-      }, 2800);
-      schedule(() => {
-        if (!state.holdExpr && !state.isPetting) {
-          el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 4800);
-    } else if (action === 'snack') {
-      addAffection(2);
-      playTone('boop');
-      // Step 1: Toss jerky treat while Mocha licks his black nose
-      setFrame('snack', {
-        speech: '喔喔喔！是雞肉乾嗎！？舔舔鼻子接住它！',
-        status: '雙眼鎖定飛過來的肉乾！',
-        bounce: true
-      });
-      const treat = document.createElement('span');
-      treat.className = 'flying-treat';
-      treat.textContent = '🍖';
-      el.propLayer.appendChild(treat);
-      setTimeout(() => treat.remove(), 760);
-
-      // Step 2: Catch & chew jerky right in mouth
-      schedule(() => {
-        state.isChewing = true;
-        playTone('crunch');
-        setFrame('eat', {
-          speech: '啊姆啊姆！好好吃的烤雞肉乾～咬咬咬！',
-          status: '津津有味地咬著肉乾',
-          bounce: true
-        });
-        spawnFx(['✨', '🦴'], 50, 42, 4);
-      }, 680);
-
-      // Step 3: Radiant happy smile after finishing
-      schedule(() => {
-        state.isChewing = false;
-        playTone('happy');
-        setFrame('happy', {
-          speech: '吃光光了！謝謝最棒的主人，摩卡超滿足！',
-          status: '吃飽超滿足！',
-          bounce: true
-        });
-        spawnFx(['♥', '✨'], 50, 34, 5);
-      }, 2850);
-
-      schedule(() => {
-        if (!state.holdExpr && !state.isPetting) {
-          el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 5200);
-    } else if (action === 'paw') {
-      addAffection(1);
-      playTone('happy');
-      setFrame('excited', {
-        speech: '汪！我把手手舉高高了，快點來跟我握手！',
-        status: '正舉起白手套等你握手',
-        bounce: true
-      });
-      el.pawHotspot.classList.remove('is-hidden');
-      spawnFx(['🐾', '✨'], 26, 48, 4);
-
-      schedule(() => {
-        el.pawHotspot.classList.add('is-hidden');
-        if (!state.holdExpr && !state.isPetting && state.frame === 'excited') {
-          el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 6500);
-    } else if (action === 'play') {
-      addAffection(2);
-      playTone('boop');
-      setFrame('tilt', { speech: '咦！？是紅球嗎！？丟過來丟過來！', status: '眼睛緊盯著紅球' });
-      const ball = document.createElement('span');
-      ball.className = 'flying-ball';
-      ball.textContent = '🔴';
-      el.propLayer.appendChild(ball);
-      setTimeout(() => ball.remove(), 920);
-
-      schedule(() => {
-        playTone('happy');
-        setFrame('play', {
-          speech: '接到了！快再跟我玩一次你丟我撿～汪汪！',
-          status: '開心壓低前腳準備撲球！',
-          bounce: true
-        });
-        spawnFx(['⚡', '🐾', '✨'], 50, 44, 5);
-      }, 780);
-
-      schedule(() => {
-        setFrame('happy', {
-          speech: '呼哈呼哈～玩球最開心了！尾巴搖不停！',
-          status: '玩完球笑得超燦爛'
-        });
-      }, 3600);
-
-      schedule(() => {
-        if (!state.holdExpr && !state.isPetting) {
-          el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 5800);
-    } else if (action === 'sleep') {
-      if (state.frame === 'sleepy') {
-        // Wake up gently
-        playTone('pet');
-        el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-        setFrame('tilt', {
-          speech: '唔⋯⋯睡飽醒來囉！剛才夢到跟你一起去散步呢～',
-          status: '剛伸完懶腰醒來'
-        });
-        schedule(() => setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' }), 2200);
+  function triggerAction(act, originX, originY) {
+    if (act === 'sleep') {
+      if (state.current === 'sleep') {
+        playCue('pet');
+        playClip('idle', { speech: '唔⋯⋯睡飽醒來囉！剛才在墊子上睡得好香～' });
         return;
       }
       addAffection(1);
-      playTone('sleep');
-      setFrame('sleepy', {
-        speech: '呼⋯⋯燈光暗下來好舒服，摩卡捲在墊子上陪你睡覺囉⋯⋯ZzZ',
-        status: '安穩熟睡中（輕點畫面可叫醒）'
-      });
-    }
-  }
-
-  // Interactive Continuous Touch / Mouse Petting directly on Mocha
-  let pointerDown = false;
-  let pointerMovedDist = 0;
-  let lastX = 0;
-  let lastY = 0;
-  let lastParticleTime = 0;
-  let petReleaseTimer = null;
-
-  function onPointerDown(e) {
-    if (e.target.closest('button')) return;
-    pointerDown = true;
-    pointerMovedDist = 0;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    clearTimeout(petReleaseTimer);
-
-    // If sleeping, gently wake up on tap
-    if (state.frame === 'sleepy') {
-      runAction('sleep');
-      pointerDown = false;
+      playCue('sleep');
+      playClip('sleep', { speech: '呼⋯⋯燈光暗下來好舒服，摩卡捲在墊子上慢慢呼吸陪你休息囉⋯⋯ZzZ' });
       return;
     }
 
-    el.stage.setPointerCapture?.(e.pointerId);
-  }
-
-  function onPointerMove(e) {
-    const rect = el.stage.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    state.tiltX = Math.max(-1, Math.min(1, nx));
-    state.tiltY = Math.max(-1, Math.min(1, ny));
-
-    if (!pointerDown) return;
-
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    pointerMovedDist += Math.hypot(dx, dy);
-    lastX = e.clientX;
-    lastY = e.clientY;
-
-    if (pointerMovedDist > 14) {
-      if (!state.isPetting) {
-        clearSequences();
-        state.isPetting = true;
-        state.holdExpr = null;
-        el.stage.classList.add('is-petting');
-        playTone('pet');
-        setFrame('pet', {
-          speech: pick([
-            '舒服到耳朵都變成飛機耳了～繼續摸不要停喔！',
-            '呼嚕呼嚕～你的手好溫暖，摩卡最愛貼貼了！',
-            '眼睛瞇成一條線～最喜歡你這樣輕輕撫摸我！'
-          ]),
-          status: '正開心地享受你的撫摸⋯⋯'
-        });
-      }
-      state.petSway = Math.max(-1, Math.min(1, dx * 0.08));
-
-      const now = performance.now();
-      if (now - lastParticleTime > 220) {
-        lastParticleTime = now;
-        const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-        const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-        spawnFx(['♥', '✨', '🐾'], xPct, yPct, 1);
-      }
-    }
-  }
-
-  function onPointerUp(e) {
-    if (!pointerDown) return;
-    pointerDown = false;
-    el.stage.classList.remove('is-petting');
-
-    const rect = el.stage.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-
-    if (state.isPetting) {
-      state.isPetting = false;
-      addAffection(2);
-      spawnFx(['♥', '✨'], xPct, yPct, 3);
-      petReleaseTimer = setTimeout(() => {
-        setFrame('happy', { speech: '嘿嘿！謝謝你摸摸摩卡，覺得好幸福喔！', status: '心情超好！' });
-        schedule(() => {
-          if (!state.holdExpr && !state.isPetting) {
-            setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-          }
-        }, 2200);
-      }, 450);
-    } else if (pointerMovedDist <= 14) {
-      // Quick tap / boop!
+    if (act === 'pet') {
       addAffection(1);
-      playTone('boop');
-      spawnFx(['♥', '🐾'], xPct, yPct, 3);
-      clearSequences();
-      state.holdExpr = null;
-      const reaction = pick(['happy', 'tilt', 'pet']);
-      setFrame(reaction, {
+      playCue('pet');
+      spawnFx(['♥', '✨', '🐾'], originX ?? 50, originY ?? 34, 4);
+      playClip('pet', {
         speech: pick([
-          '汪！你點到我的鼻頭啦～嘿嘿！',
-          '歪頭～你叫摩卡嗎？我在這裡喔！',
-          '嘿嘿！最喜歡跟你玩互動了！'
-        ]),
-        bounce: true
+          '呼嚕呼嚕～耳朵慢慢折成飛機耳了，摸頭最舒服了！',
+          '眼睛瞇起來了～最喜歡你輕輕撫摸我的頭跟下巴！',
+          '被你摸摸頭超幸福，整個人都融化了～'
+        ])
       });
-      schedule(() => {
-        if (!state.holdExpr && !state.isPetting) {
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 2400);
+    } else if (act === 'eat') {
+      addAffection(2);
+      playCue('eat');
+      const treat = document.createElement('span');
+      treat.className = 'fx-treat';
+      treat.textContent = '🍖';
+      el.fxLayer.appendChild(treat);
+      setTimeout(() => treat.remove(), 700);
+      setTimeout(() => spawnFx(['✨', '🦴'], 50, 40, 3), 750);
+      setTimeout(() => spawnFx(['♥', '✨'], 50, 34, 4), 2400);
+      playClip('eat', {
+        speech: '舔舔鼻子接住肉乾～啊姆啊姆好好吃！謝謝最棒的主人！'
+      });
+    } else if (act === 'happy') {
+      addAffection(1);
+      playCue('happy');
+      spawnFx(['♥', '☀️', '✨'], 50, 34, 4);
+      playClip('happy', {
+        speech: pick([
+          '汪嘿嘿！看到你笑我也忍不住裂嘴大笑了！',
+          '呼哈呼哈～今天有你在身邊真的超級開心！',
+          '柴犬招牌燦爛笑容送給你～'
+        ])
+      });
+    } else if (act === 'sad') {
+      addAffection(1);
+      playCue('sleep');
+      spawnFx(['🥺', '♥'], 50, 34, 2);
+      playClip('sad', {
+        speech: '耳朵垂下來了⋯⋯你快來摸摸我抱一下，我就馬上好起來喔！'
+      });
     }
   }
 
-  function onPointerLeave() {
-    state.tiltX = 0;
-    state.tiltY = 0;
+  // Return seamlessly to idle_loop when a one-shot action video finishes (ends on exact idle frame!)
+  ['pet', 'happy', 'eat', 'sad'].forEach((k) => {
+    vidMap[k].addEventListener('ended', () => {
+      if (state.current === k) {
+        playClip('idle');
+      }
+    });
+  });
+
+  // Subtle ambient golden dust motes in the sunbeam (ultra-lightweight 2D canvas)
+  const dust = Array.from({ length: 18 }, () => ({
+    x: Math.random(),
+    y: Math.random() * 0.9,
+    r: 1.2 + Math.random() * 2.0,
+    vx: -0.007 - Math.random() * 0.01,
+    vy: 0.004 + Math.random() * 0.008,
+    a: 0.16 + Math.random() * 0.34,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  function resizeAtmo() {
+    const r = el.stage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    el.atmoCanvas.width = Math.max(1, Math.round(r.width * dpr));
+    el.atmoCanvas.height = Math.max(1, Math.round(r.height * dpr));
   }
 
-  // Chat with Mocha Live
+  let lastT = performance.now();
+  function drawDust(now) {
+    const dt = Math.min((now - lastT) / 1000, 0.05);
+    lastT = now;
+    const ctx = el.atmoCanvas.getContext('2d');
+    const w = el.atmoCanvas.width;
+    const h = el.atmoCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const sleeping = state.current === 'sleep';
+    for (const d of dust) {
+      d.x += d.vx * dt;
+      d.y += (d.vy + Math.sin(now * 0.001 + d.ph) * 0.004) * dt;
+      if (d.x < -0.02) d.x = 1.02;
+      if (d.y > 0.95) d.y = 0.02;
+      const alpha = d.a * (0.65 + 0.35 * Math.sin(now * 0.0014 + d.ph)) * (sleeping ? 0.45 : 1.0);
+      ctx.fillStyle = sleeping ? `rgba(255, 224, 155, ${alpha})` : `rgba(255, 248, 225, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(d.x * w, d.y * h, d.r * (w / 420), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(drawDust);
+  }
+
+  // Direct tap / stroke petting on the video stage
+  let ptrDown = false;
+  let strokeTriggered = false;
+  let startX = 0, startY = 0;
+
+  el.stage.addEventListener('pointerdown', (e) => {
+    ptrDown = true;
+    strokeTriggered = false;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+
+  el.stage.addEventListener('pointermove', (e) => {
+    if (!ptrDown || strokeTriggered) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 18) {
+      strokeTriggered = true;
+      const rect = el.stage.getBoundingClientRect();
+      const xp = ((e.clientX - rect.left) / rect.width) * 100;
+      const yp = ((e.clientY - rect.top) / rect.height) * 100;
+      if (state.current === 'sleep') triggerAction('sleep');
+      else triggerAction('pet', xp, yp);
+    }
+  });
+
+  el.stage.addEventListener('pointerup', (e) => {
+    if (!ptrDown) return;
+    ptrDown = false;
+    if (!strokeTriggered) {
+      const rect = el.stage.getBoundingClientRect();
+      const xp = ((e.clientX - rect.left) / rect.width) * 100;
+      const yp = ((e.clientY - rect.top) / rect.height) * 100;
+      if (state.current === 'sleep') triggerAction('sleep');
+      else triggerAction('pet', xp, yp);
+    }
+  });
+
+  el.stage.addEventListener('pointercancel', () => { ptrDown = false; });
+
+  // Chat
   function addChat(who, text) {
     state.chat.push({ who, text });
     if (state.chat.length > 20) state.chat.shift();
     el.chatLog.innerHTML = '';
     for (const m of state.chat) {
-      const d = document.createElement('div');
-      d.className = `c-msg c-msg-${m.who}`;
-      d.textContent = m.text;
-      el.chatLog.appendChild(d);
+      const div = document.createElement('div');
+      div.className = `c-msg c-msg-${m.who}`;
+      div.textContent = m.text;
+      el.chatLog.appendChild(div);
     }
     el.chatLog.scrollTop = el.chatLog.scrollHeight;
   }
@@ -597,111 +328,41 @@
     const text = raw.trim();
     if (!text) return;
     addChat('user', text);
-    clearSequences();
-    state.holdExpr = null;
 
-    // Brief listening head-tilt before responding
-    setFrame('tilt', { status: '歪頭認真聽你說話⋯⋯' });
-
-    schedule(() => {
-      if (/肉乾|零食|吃|餓|餅乾|罐頭|飯|點心/.test(text)) {
-        runAction('snack');
-        addChat('mocha', '汪！聽到肉乾我馬上舔鼻子坐好，啊姆啊姆超好吃！');
-      } else if (/握手|手手|擊掌|棒/.test(text)) {
-        runAction('paw');
-        addChat('mocha', '白手套舉高高囉！快點點我的手手跟我握手～');
-      } else if (/球|玩|散步|公園|出門|跑/.test(text)) {
-        runAction('play');
-        addChat('mocha', '耶！！紅球準備好囉！我們快一起玩你丟我撿～');
-      } else if (/晚安|睡|睏|累|休息/.test(text)) {
-        if (state.frame !== 'sleepy') runAction('sleep');
-        addChat('mocha', '辛苦了～我先捲在墊子上陪你休息喔，晚安 ZzZ');
-      } else if (/對不起|抱歉|晚回|加班|委屈|難過/.test(text)) {
-        addAffection(1);
-        playTone('sleep');
-        const reply = '嗚⋯⋯耳朵稍微垂下來了啦⋯⋯不過你現在摸摸我我就馬上原諒你喔！';
-        setFrame('sad', { speech: reply, status: '垂耳等你的安慰抱抱' });
-        addChat('mocha', reply);
-      } else if (/乖|愛你|想你|摸|抱|可愛|撒嬌|摩卡/.test(text)) {
-        runAction('pet');
-        addChat('mocha', '飛機耳開滿！摩卡也最最最愛你了～');
-      } else {
-        addAffection(1);
-        playTone('happy');
-        const reply = pick([
-          '汪嘿嘿！我都有歪頭認真聽你說喔，只要你在身邊我就好開心！',
-          '耳朵轉向你！你今天發生什麼事都可以跟我分享喔～',
-          '尾巴搖搖搖～摩卡永遠在這裡陪你！'
-        ]);
-        setFrame('happy', { speech: reply, status: '聽你說話笑得好開心', bounce: true });
-        spawnFx(['♥', '🐾'], 50, 35, 3);
-        addChat('mocha', reply);
-        schedule(() => {
-          if (!state.holdExpr && !state.isPetting) setFrame('idle');
-        }, 3200);
-      }
-    }, 340);
+    if (/肉乾|零食|吃|餓|餅乾|罐頭|飯|雞肉/.test(text)) {
+      triggerAction('eat');
+      addChat('mocha', '汪！聽到雞肉乾馬上舔鼻子咬咬咬～超幸福！');
+    } else if (/晚安|睡|睏|累|休息/.test(text)) {
+      if (state.current !== 'sleep') triggerAction('sleep');
+      addChat('mocha', '辛苦你了～我先捲在墊子上陪你休息喔，晚安 ZzZ');
+    } else if (/對不起|抱歉|晚回|加班|委屈|難過/.test(text)) {
+      triggerAction('sad');
+      addChat('mocha', '嗚⋯⋯雖然有點想你，但摸摸我我就馬上開飛機耳原諒你喔！');
+    } else if (/乖|摸|抱|愛你|想你|撒嬌|可愛|摩卡/.test(text)) {
+      triggerAction('pet');
+      addChat('mocha', '飛機耳開起來～摩卡也最最最愛你了！');
+    } else {
+      triggerAction('happy');
+      addChat('mocha', pick([
+        '汪嘿嘿！只要聽到你的聲音我就忍不住開心笑了！',
+        '耳朵轉向你～你今天過得好嗎？我一直在這裡陪你喔！'
+      ]));
+    }
   }
 
-  function bindEvents() {
-    el.stage.addEventListener('pointerdown', onPointerDown);
-    el.stage.addEventListener('pointermove', onPointerMove);
-    el.stage.addEventListener('pointerup', onPointerUp);
-    el.stage.addEventListener('pointercancel', onPointerUp);
-    el.stage.addEventListener('pointerleave', onPointerLeave);
+  function init() {
+    loadSaved();
+    resizeAtmo();
+    window.addEventListener('resize', resizeAtmo);
 
-    el.pawHotspot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      el.pawHotspot.classList.add('is-hidden');
-      addAffection(3);
-      playTone('happy');
-      spawnFx(['♥', '🐾', '✨'], 32, 46, 6);
-      setFrame('happy', {
-        speech: '握手成功！！摩卡最乖了，獲得滿滿的稱讚～',
-        status: '握手成功超開心！',
-        bounce: true
-      });
-      schedule(() => {
-        if (!state.holdExpr && !state.isPetting) {
-          el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-          setFrame('idle', { status: '自然呼吸中 · 輕撫摩卡的頭試試看' });
-        }
-      }, 2600);
-    });
-
-    el.actionBtns.forEach((btn) => {
-      btn.addEventListener('click', () => runAction(btn.dataset.action));
-    });
-
-    el.exprPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const expr = pill.dataset.expr;
-        clearSequences();
-        el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-        state.holdExpr = expr === 'idle' ? null : expr;
-        state.isChewing = expr === 'eat';
-        setFrame(expr, {
-          speech: EXPR_SPEECH[expr],
-          status: expr === 'idle' ? '自然呼吸中 · 輕撫摩卡的頭試試看' : '表情定格中（點互動鈕或自然互動可解除）',
-          bounce: true
-        });
-      });
-    });
-
-    el.autoBtn.addEventListener('click', () => {
-      clearSequences();
-      state.holdExpr = null;
-      el.actionBtns.forEach((b) => b.classList.remove('is-active'));
-      setFrame('idle', {
-        speech: '回到自然互動模式囉！摩卡會自己呼吸、眨眼、偶爾歪頭看你～',
-        status: '自然呼吸中 · 輕撫摩卡的頭試試看'
-      });
+    el.actBtns.forEach((b) => {
+      b.addEventListener('click', () => triggerAction(b.dataset.act));
     });
 
     el.soundBtn.addEventListener('click', () => {
       state.soundOn = !state.soundOn;
       el.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
-      if (state.soundOn) playTone('pet');
+      if (state.soundOn) playCue('pet');
     });
 
     el.chatForm.addEventListener('submit', (e) => {
@@ -710,19 +371,13 @@
       el.chatInput.value = '';
     });
 
-    el.quickChips.forEach((chip) => {
-      chip.addEventListener('click', () => handleChat(chip.dataset.msg));
+    el.quickChips.forEach((c) => {
+      c.addEventListener('click', () => handleChat(c.dataset.msg));
     });
-  }
 
-  function init() {
-    loadSaved();
-    el.affection.textContent = String(state.affection);
-    addChat('mocha', '汪！我是擬真動態版的摩卡～你可以直接用手指滑動摸我的頭，或按上方的按鈕餵我肉乾、握手、丟球玩喔！');
-    bindEvents();
-    scheduleBlink();
-    scheduleAmbientLife();
-    requestAnimationFrame(animationLoop);
+    addChat('mocha', '汪！現在用的是光流合成的 24FPS 流暢動態影片，不破圖又超省資源，你可以直接點我摸頭或按上方按鈕試試看！');
+    vidMap.idle.play().catch(() => {});
+    requestAnimationFrame(drawDust);
   }
 
   document.addEventListener('DOMContentLoaded', init);
