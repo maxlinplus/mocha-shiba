@@ -2,6 +2,7 @@
   --bg-page: hsl(34, 42%, 95%);
   --bg-surface: hsl(36, 48%, 98%);
   --bg-elevated: hsl(0, 0%, 100%);
+  --bg-subtle: hsl(33, 32%, 91%);
   --ink-primary: hsl(22, 30%, 14%);
   --ink-secondary: hsl(24, 20%, 38%);
   --ink-muted: hsl(24, 15%, 52%);
@@ -11,9 +12,9 @@
   --accent-heart: hsl(4, 72%, 58%);
   --border-soft: hsla(26, 28%, 30%, 0.11);
   --border-strong: hsla(26, 28%, 30%, 0.22);
-  --shadow-card: 0 12px 32px -12px hsla(25, 40%, 18%, 0.16), 0 2px 8px -2px hsla(25, 35%, 20%, 0.06);
+  --shadow-card: 0 12px 32px -12px hsla(25, 40%, 18%, 0.15), 0 2px 8px -2px hsla(25, 35%, 20%, 0.06);
   --shadow-soft: 0 4px 14px -4px hsla(25, 35%, 20%, 0.1);
-  --shadow-stage: 0 22px 46px -18px hsla(25, 45%, 16%, 0.32);
+  --shadow-stage: 0 22px 46px -18px hsla(25, 45%, 16%, 0.3);
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
@@ -61,6 +62,10 @@ button {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+[hidden], .is-hidden {
+  display: none !important;
 }
 
 /* Header */
@@ -133,6 +138,11 @@ button {
   font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
+  transition: background 180ms ease;
+}
+
+.back-link-btn:hover {
+  background: hsl(30, 58%, 87%);
 }
 
 .sound-btn, .stat-pill {
@@ -169,7 +179,7 @@ button {
 
 .live-layout {
   display: grid;
-  grid-template-columns: minmax(340px, 450px) minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
   grid-template-areas:
     "stage actions"
     "stage side";
@@ -205,63 +215,199 @@ button {
   min-width: 0;
 }
 
-/* Living 2.5D Stage */
-.world-stage {
+/* Living Interactive Stage */
+.live-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
-  background: #cbbba6;
+  background: hsl(33, 28%, 85%);
   box-shadow: var(--shadow-stage);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   cursor: grab;
+  perspective: 900px;
 }
 
-.world-stage.is-dragging {
+.live-stage.is-petting {
   cursor: grabbing;
 }
 
-.room-bg {
+.mocha-rig {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  transform-origin: 50% 84%;
+  will-change: transform;
+}
+
+.frame-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 42%;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
-  z-index: 1;
 }
 
-.stage-canvas {
+.frame-layer[data-frame="blink"] {
+  transition: opacity 65ms linear;
+}
+
+.frame-layer[data-frame="sleepy"],
+.frame-layer[data-frame="play"] {
+  transition: opacity 360ms ease-in-out;
+}
+
+.frame-layer.is-visible {
+  opacity: 1;
+}
+
+/* Twilight lighting overlay */
+.lighting-overlay {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
   pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, hsla(34, 80%, 72%, 0.08), hsla(225, 45%, 14%, 0.44));
+  opacity: 0;
+  transition: opacity 700ms ease;
+  z-index: 2;
 }
 
-#bg-atmo-canvas { z-index: 2; }
+.live-stage.is-sleeping .lighting-overlay {
+  opacity: 1;
+}
 
-.mocha-tail {
+/* Prop & FX layers */
+.prop-layer,
+.fx-layer {
   position: absolute;
-  left: 61.5%;
-  top: 58.8%;
-  width: 24.5%;
-  height: auto;
-  transform-origin: 18% 82%;
-  z-index: 3;
+  inset: 0;
   pointer-events: none;
-  will-change: transform;
-  filter: drop-shadow(0 4px 8px rgba(48, 32, 18, 0.18));
+  overflow: hidden;
+  z-index: 4;
 }
 
-#mocha-gl-canvas { z-index: 4; }
-#fg-fx-canvas { z-index: 5; }
+.flying-treat {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  font-size: 2.3rem;
+  transform: translate(-50%, 0);
+  animation: tossTreat 720ms cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
 
+@keyframes tossTreat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(1.25) rotate(-18deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -270px) scale(0.95) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -245px) scale(0.45) rotate(24deg);
+  }
+}
+
+.flying-ball {
+  position: absolute;
+  left: -30px;
+  bottom: 24%;
+  font-size: 2.2rem;
+  animation: bounceBall 880ms cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+}
+
+@keyframes bounceBall {
+  0% {
+    left: -10%;
+    bottom: 58%;
+    transform: rotate(0deg) scale(1.1);
+    opacity: 1;
+  }
+  40% {
+    left: 34%;
+    bottom: 14%;
+    transform: rotate(180deg) scale(1);
+  }
+  68% {
+    left: 50%;
+    bottom: 30%;
+    transform: rotate(310deg) scale(0.95);
+  }
+  90% {
+    left: 50%;
+    bottom: 15%;
+    transform: rotate(390deg) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    left: 50%;
+    bottom: 14%;
+    opacity: 0;
+  }
+}
+
+.fx-particle {
+  position: absolute;
+  font-size: 1.35rem;
+  animation: fxFloat 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
+}
+
+@keyframes fxFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10%) scale(0.55);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -180%) scale(0.9);
+  }
+}
+
+.zzz-particle {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: hsla(40, 95%, 94%, 0.92);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  animation: zzzRise 2600ms ease-out forwards;
+}
+
+@keyframes zzzRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, -95px) scale(1.25);
+  }
+}
+
+/* Stage HUD */
 .stage-hud-top {
   position: absolute;
   top: 12px;
@@ -271,52 +417,54 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  z-index: 6;
+  z-index: 5;
   pointer-events: none;
 }
 
 .state-badge,
-.tool-tip-badge {
+.pet-hint-badge {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: hsla(24, 30%, 14%, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.tool-tip-badge {
-  background: hsla(34, 72%, 56%, 0.9);
+.pet-hint-badge {
+  background: hsla(34, 65%, 52%, 0.88);
   color: hsl(24, 34%, 12%);
   font-size: 0.74rem;
 }
 
-.loading-pill {
+.paw-hotspot {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 8;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  background: hsla(24, 30%, 14%, 0.78);
+  left: 14%;
+  top: 46%;
+  z-index: 6;
+  border: 2px solid hsla(38, 95%, 78%, 0.92);
+  background: hsla(27, 68%, 42%, 0.88);
   color: #fff;
-  font-size: 0.86rem;
-  transition: opacity 300ms ease;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  animation: gentlePulse 1.4s ease-in-out infinite;
 }
 
-.loading-pill.is-done {
-  opacity: 0;
-  pointer-events: none;
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
 }
 
 /* Speech Strip */
 .speech-strip {
   margin-top: 10px;
-  padding: 10px 13px;
+  padding: 11px 13px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-soft);
@@ -338,7 +486,7 @@ button {
 
 .speech-line {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 500;
 }
 
@@ -367,7 +515,7 @@ button {
 
 .action-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -381,20 +529,23 @@ button {
   border-radius: 14px;
   border: 1px solid var(--border-soft);
   background: var(--bg-surface);
-  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
 .live-action-btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   background: var(--accent-mocha-soft);
   border-color: hsla(27, 56%, 44%, 0.35);
+}
+
+.live-action-btn:active {
+  transform: scale(0.96);
 }
 
 .live-action-btn.is-active {
   background: var(--accent-mocha);
   border-color: var(--accent-mocha);
   color: #fff;
-  box-shadow: 0 6px 14px -6px hsla(27, 60%, 35%, 0.45);
 }
 
 .act-emoji {
@@ -425,18 +576,42 @@ button {
   margin-bottom: 10px;
 }
 
-.guide-list {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
+.mini-reset-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--accent-mocha);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.guide-list strong {
-  color: var(--ink-primary);
+.expr-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.expr-pill {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.expr-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--accent-mocha-soft);
+}
+
+.expr-pill.is-active {
+  background: var(--accent-mocha);
+  border-color: var(--accent-mocha);
+  color: #fff;
 }
 
 /* Chat */
@@ -530,7 +705,7 @@ button {
 
 .live-footer {
   text-align: center;
-  padding: 14px 16px calc(40px + env(safe-area-inset-bottom));
+  padding: 14px 16px calc(38px + env(safe-area-inset-bottom));
   font-size: 0.8rem;
   color: var(--ink-muted);
 }
@@ -539,7 +714,7 @@ button {
   color: var(--accent-mocha);
 }
 
-/* Mobile-first layout: 4 tools right at the top above living Mocha! */
+/* Mobile-first ergonomic layout: 5 actions RIGHT AT THE TOP above Mocha! */
 @media (max-width: 860px) {
   .live-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -547,7 +722,7 @@ button {
       "actions"
       "stage"
       "side";
-    gap: 10px;
+    gap: 12px;
     max-width: 480px;
     margin: 0 auto;
   }
@@ -590,21 +765,21 @@ button {
   }
 
   .action-grid {
-    gap: 6px;
+    gap: 5px;
   }
 
   .live-action-btn {
-    padding: 8px 4px;
+    padding: 8px 2px;
     border-radius: 12px;
     min-height: 54px;
   }
 
   .act-emoji {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 
   .act-label {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
 
   .stage-card {
@@ -612,9 +787,9 @@ button {
     border-radius: 20px;
   }
 
-  .world-stage {
+  .live-stage {
     aspect-ratio: 3 / 4;
-    max-height: 58svh;
+    max-height: 55svh;
     border-radius: 14px;
   }
 
@@ -634,5 +809,11 @@ button {
 
   .chat-input {
     font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-layer {
+    transition: opacity 0.01ms !important;
   }
 }
