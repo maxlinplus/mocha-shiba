@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>擬真動態摩卡 · Mocha Live</title>
-  <meta name="description" content="以 AI 寫實關鍵影格結合光流平滑合成的 24FPS 輕量動態摩卡，無破圖、極省資源，自然呼吸、眨眼、歪頭、開飛機耳與吃肉乾。" />
+  <title>真實動態摩卡 · Mocha Live</title>
+  <meta name="description" content="收錄 78 支 2017–2023 年 100% 真實柴犬摩卡影片（無 AI 合成、無人臉），採用雙緩衝無縫淡入淡出連續播放與真實現場原音，隨時摸頭、餵肉乾、陪玩耍與哄睡覺。" />
   <meta name="theme-color" content="#FAF5EE" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -12,22 +12,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="live.css?v=3" />
+  <link rel="stylesheet" href="live.css?v=4" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <img src="assets/live/idle.jpg" alt="擬真柴犬摩卡" class="brand-avatar" width="40" height="40" />
+        <img src="assets/icon-192.png" alt="柴犬摩卡" class="brand-avatar" width="40" height="40" />
         <div class="brand-text">
-          <h1 class="brand-title">擬真動態摩卡</h1>
-          <span class="brand-sub">Mocha Live · 24FPS 光流寫實動態</span>
+          <h1 class="brand-title">真實動態摩卡</h1>
+          <span class="brand-sub">Mocha Live · 78 支真實影片無縫互動</span>
         </div>
       </div>
 
       <div class="header-right">
-        <a href="index.html" class="back-link-btn">📸 真實相簿版</a>
-        <button type="button" class="sound-btn" id="btn-sound" aria-label="切換互動音效" title="切換互動音效">🔇</button>
+        <a href="index.html" class="back-link-btn">📸 相簿版</a>
+        <button type="button" class="sound-btn" id="btn-sound" aria-label="切換摩卡影片原音" title="切換真實影片原音">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+          <span class="sound-label" id="sound-label">原音</span>
+        </button>
         <div class="stat-pill" title="親密度">
           <span aria-hidden="true">♥</span>
           <span id="live-affection">15</span>
@@ -38,80 +41,117 @@
 
   <main class="live-main">
     <div class="live-layout">
-      <!-- Top on mobile, Right-top on desktop: 5 Smooth Video Action Triggers -->
-      <section class="action-bar-card" aria-label="互動動作">
+      <!-- Top on mobile, Right-top on desktop: 5 Interactive Real-Video Action Triggers -->
+      <section class="action-bar-card" aria-label="與真實摩卡互動">
         <div class="action-bar-header">
           <h2>跟摩卡互動</h2>
-          <span class="live-status-text" id="live-status-text">24FPS 真實光流動態 · 滑動或輕點摩卡也可以摸頭</span>
+          <span class="live-status-text" id="live-status-text">100% 真實影片無縫淡入切換 · 點上方 🔇 可開現場原音</span>
         </div>
         <div class="action-grid">
-          <button type="button" class="live-action-btn" data-act="pet" id="act-pet">
+          <button type="button" class="live-action-btn" data-act="clingy" id="act-clingy">
             <span class="act-emoji" aria-hidden="true">🤚</span>
             <span class="act-label">摸摸頭</span>
           </button>
-          <button type="button" class="live-action-btn" data-act="eat" id="act-eat">
+          <button type="button" class="live-action-btn" data-act="snack" id="act-snack">
             <span class="act-emoji" aria-hidden="true">🍖</span>
             <span class="act-label">餵肉乾</span>
+          </button>
+          <button type="button" class="live-action-btn" data-act="excited" id="act-excited">
+            <span class="act-emoji" aria-hidden="true">🎾</span>
+            <span class="act-label">去玩耍</span>
           </button>
           <button type="button" class="live-action-btn" data-act="happy" id="act-happy">
             <span class="act-emoji" aria-hidden="true">😊</span>
             <span class="act-label">逗牠笑</span>
           </button>
-          <button type="button" class="live-action-btn" data-act="sad" id="act-sad">
-            <span class="act-emoji" aria-hidden="true">🥹</span>
-            <span class="act-label">求安慰</span>
-          </button>
-          <button type="button" class="live-action-btn" data-act="sleep" id="act-sleep">
+          <button type="button" class="live-action-btn" data-act="sleepy" id="act-sleepy">
             <span class="act-emoji" aria-hidden="true">🌙</span>
             <span class="act-label">哄睡覺</span>
           </button>
         </div>
       </section>
 
-      <!-- Seamless Stacked Hardware-Decoded 24FPS Video Stage -->
-      <section class="stage-card" aria-label="擬真動態摩卡畫面">
+      <!-- Double-Buffered Seamless Real-Video Cinema Stage -->
+      <section class="stage-card" aria-label="真實動態摩卡影片播放區">
         <div class="video-stage" id="video-stage" role="button" tabindex="0" aria-label="輕點或滑動撫摸摩卡">
-          <img src="assets/live/idle.jpg" alt="柴犬摩卡" class="stage-poster" />
+          <!-- Soft live ambient backdrop for landscape clips -->
+          <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-          <!-- All 6 tiny preloaded MP4 clips (~660 KB total) locked to exact idle anchor frame -->
-          <video class="clip-video is-active" data-clip="idle" src="assets/live/clips/idle_loop.mp4" playsinline autoplay loop muted preload="auto"></video>
-          <video class="clip-video" data-clip="pet" src="assets/live/clips/pet_act.mp4" playsinline muted preload="auto"></video>
-          <video class="clip-video" data-clip="happy" src="assets/live/clips/happy_act.mp4" playsinline muted preload="auto"></video>
-          <video class="clip-video" data-clip="eat" src="assets/live/clips/eat_act.mp4" playsinline muted preload="auto"></video>
-          <video class="clip-video" data-clip="sad" src="assets/live/clips/sad_act.mp4" playsinline muted preload="auto"></video>
-          <video class="clip-video" data-clip="sleep" src="assets/live/clips/sleep_loop.mp4" playsinline loop muted preload="auto"></video>
+          <!-- Double-buffered real Mocha video layers for zero-flash crossfade -->
+          <video id="vid-a" class="cinema-video is-active" playsinline muted preload="auto"></video>
+          <video id="vid-b" class="cinema-video" playsinline muted preload="auto"></video>
 
-          <!-- Subtle golden dust & warm night-lamp overlay -->
-          <canvas id="atmo-canvas" class="atmo-canvas" aria-hidden="true"></canvas>
+          <!-- Warm night dimming overlay & interactive floating particles -->
           <div class="night-overlay" id="night-overlay" aria-hidden="true"></div>
           <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
 
+          <!-- Top HUD badges -->
           <div class="stage-hud-top">
-            <span class="state-badge" id="state-badge">🐕 陽光客廳陪伴中</span>
-            <span class="hint-badge" id="hint-badge">輕撫或點一下摸頭</span>
+            <span class="state-badge" id="state-badge">🏠 日常陪伴中</span>
+            <span class="hint-badge" id="hint-badge">輕撫畫面可摸頭</span>
+          </div>
+
+          <!-- Subtle bottom video caption & progress bar -->
+          <div class="stage-hud-bottom">
+            <div class="clip-caption-row">
+              <span class="clip-caption" id="clip-caption">正在喚醒真實的摩卡⋯⋯</span>
+              <span class="clip-counter" id="clip-counter">1 / 78</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact playback controls -->
+        <div class="player-toolbar" aria-label="影片播放控制">
+          <div class="toolbar-group">
+            <button type="button" class="ctrl-btn" id="btn-prev" aria-label="上一支影片" title="上一支影片">⏮ 上一支</button>
+            <button type="button" class="ctrl-btn" id="btn-next" aria-label="下一支影片" title="換下一支真實影片">⏭ 換一支</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="ctrl-btn is-on" id="btn-autoflow" aria-pressed="true" title="播完自動無縫淡入下一支影片">♾️ 連續播</button>
+            <button type="button" class="ctrl-btn" id="btn-fit" aria-pressed="false" title="切換智慧完整畫面或滿版填滿">🖼️ 智慧框</button>
           </div>
         </div>
 
         <div class="speech-strip" aria-live="polite">
           <span class="speech-tag">摩卡</span>
-          <p class="speech-line" id="live-speech">汪～我在陽光灑落的客廳裡呼吸、眨眼、偶爾歪頭看你喔，點我或按上方按鈕試試看！</p>
+          <p class="speech-line" id="live-speech">汪！這裡全部都是 100% 真實的摩卡影片，會自動無縫切換播放，點上面按鈕就能摸我、餵我吃肉乾喔！</p>
         </div>
       </section>
 
-      <!-- Side Chat & Info -->
-      <section class="side-panel" aria-label="與摩卡對話">
+      <!-- Side Panel: Mood Cinema Channels + Chat -->
+      <section class="side-panel" aria-label="摩卡主題頻道與對話">
+        <div class="panel-card mood-panel">
+          <div class="panel-title-row">
+            <h2>真實影片頻道</h2>
+            <span class="panel-sub-note" id="total-count-note">共 78 支 · 2017–2023 真實珍藏</span>
+          </div>
+          <div class="mood-chips" id="mood-chips" role="group" aria-label="切換摩卡影片情緒頻道">
+            <button type="button" class="mood-chip is-active" data-mood="all">✨ 全部隨機 <span class="m-cnt" data-cnt="all">78</span></button>
+            <button type="button" class="mood-chip" data-mood="default">🏠 日常陪伴 <span class="m-cnt" data-cnt="default">14</span></button>
+            <button type="button" class="mood-chip" data-mood="clingy">🥰 撒嬌摸摸 <span class="m-cnt" data-cnt="clingy">11</span></button>
+            <button type="button" class="mood-chip" data-mood="snack">🍖 討吃零食 <span class="m-cnt" data-cnt="snack">12</span></button>
+            <button type="button" class="mood-chip" data-mood="excited">🎾 活潑玩耍 <span class="m-cnt" data-cnt="excited">18</span></button>
+            <button type="button" class="mood-chip" data-mood="happy">😊 開心笑笑 <span class="m-cnt" data-cnt="happy">9</span></button>
+            <button type="button" class="mood-chip" data-mood="sleepy">🌙 安心睡覺 <span class="m-cnt" data-cnt="sleepy">11</span></button>
+            <button type="button" class="mood-chip" data-mood="sad">🥹 委屈討拍 <span class="m-cnt" data-cnt="sad">3</span></button>
+          </div>
+        </div>
+
         <div class="panel-card">
           <div class="panel-title-row">
             <h2>跟摩卡說說話</h2>
-            <span class="panel-sub-note">說完會自然做出對應動態反應</span>
+            <span class="panel-sub-note">說完會自動切換對應的真實摩卡反應</span>
           </div>
           <div class="chat-bubbles" id="live-chat-log" aria-live="polite"></div>
           <div class="quick-chips">
-            <button type="button" class="q-chip" data-msg="摩卡乖乖，摸摸頭">摩卡乖乖</button>
-            <button type="button" class="q-chip" data-msg="給你吃烤雞肉乾！">吃烤雞肉乾</button>
+            <button type="button" class="q-chip" data-msg="摩卡乖乖，摸摸下巴">摸摸下巴</button>
+            <button type="button" class="q-chip" data-msg="給你吃最愛的肉乾！">吃肉乾！</button>
+            <button type="button" class="q-chip" data-msg="走！去公園散步玩球！">去公園散步</button>
             <button type="button" class="q-chip" data-msg="笑一個最可愛了！">笑一個！</button>
-            <button type="button" class="q-chip" data-msg="對不起今天比較晚回家">對不起晚回</button>
-            <button type="button" class="q-chip" data-msg="晚安摩卡，早點睡喔">晚安睡覺</button>
+            <button type="button" class="q-chip" data-msg="晚安摩卡，安心睡覺喔">晚安睡覺</button>
           </div>
           <form class="chat-form" id="live-chat-form">
             <label for="live-chat-input" class="sr-only">輸入想對摩卡說的話</label>
@@ -124,9 +164,9 @@
   </main>
 
   <footer class="live-footer">
-    <p>擬真動態摩卡 Mocha Live（6 段光流 MP4 共僅 660 KB）· <a href="index.html">切換回 255 張真實相簿版</a></p>
+    <p>真實動態摩卡 Mocha Live · 收錄 78 支 2017–2023 年真實摩卡影片（零 AI 合成、無人臉）· <a href="index.html">切換回 255 張精選相簿版</a></p>
   </footer>
 
-  <script src="live.js?v=3" defer></script>
+  <script src="live.js?v=4" defer></script>
 </body>
 </html>

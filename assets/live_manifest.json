@@ -1,0 +1,800 @@
+{
+  "version": 4,
+  "total": 78,
+  "moods": {
+    "default": [
+      {
+        "file": "assets/live_videos/live_default_1.mp4",
+        "mood": "default",
+        "duration": 4.93,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "戴著胸背帶乖乖趴著東張西望"
+      },
+      {
+        "file": "assets/live_videos/live_default_2.mp4",
+        "mood": "default",
+        "duration": 7.43,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "悠閒趴著突然轉頭對上你的眼神"
+      },
+      {
+        "file": "assets/live_videos/live_default_3.mp4",
+        "mood": "default",
+        "duration": 1.93,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "靠著牆壁悠閒納涼陪伴中"
+      },
+      {
+        "file": "assets/live_videos/live_default_4.mp4",
+        "mood": "default",
+        "duration": 6.99,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "趴在陽光木地板上伸懶腰看著你"
+      },
+      {
+        "file": "assets/live_videos/live_default_5.mp4",
+        "mood": "default",
+        "duration": 8.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "坐挺挺專心盯著你，耳朵豎得直直的"
+      },
+      {
+        "file": "assets/live_videos/live_default_6.mp4",
+        "mood": "default",
+        "duration": 7.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "站起來扶著圍欄探頭好奇看電視"
+      },
+      {
+        "file": "assets/media/default_1.mp4",
+        "mood": "default",
+        "duration": 3.29,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "在熟悉的角落悠閒陪伴中"
+      },
+      {
+        "file": "assets/media/default_2.mp4",
+        "mood": "default",
+        "duration": 5.02,
+        "w": 720,
+        "h": 1280,
+        "audio": true,
+        "featured": false,
+        "caption": "耳朵動了動，專心聽你說話"
+      },
+      {
+        "file": "assets/media/default_3.mp4",
+        "mood": "default",
+        "duration": 1.77,
+        "w": 540,
+        "h": 720,
+        "audio": false,
+        "featured": false,
+        "caption": "乖乖趴著陪你度過日常時光"
+      },
+      {
+        "file": "assets/media/default_4.mp4",
+        "mood": "default",
+        "duration": 3.62,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "隨時回頭確認你有沒有在身邊"
+      },
+      {
+        "file": "assets/media/default_5.mp4",
+        "mood": "default",
+        "duration": 2.41,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "一舉一動都是最真實的摩卡日常"
+      },
+      {
+        "file": "assets/media/default_6.mp4",
+        "mood": "default",
+        "duration": 2.8,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "安靜待在你旁邊就覺得好安心"
+      },
+      {
+        "file": "assets/media/default_7.mp4",
+        "mood": "default",
+        "duration": 3.49,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "好奇地觀察四周，偶爾瞄你一眼"
+      },
+      {
+        "file": "assets/media/default_8.mp4",
+        "mood": "default",
+        "duration": 2.3,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "溫暖的光線下靜靜陪著你"
+      }
+    ],
+    "clingy": [
+      {
+        "file": "assets/live_videos/live_clingy_1.mp4",
+        "mood": "clingy",
+        "duration": 9.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "輕輕摸著摩卡下巴撒嬌，眼神超溫柔"
+      },
+      {
+        "file": "assets/live_videos/live_clingy_2.mp4",
+        "mood": "clingy",
+        "duration": 9.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "抓抓下巴和胸口，舒服到一直抬頭看你"
+      },
+      {
+        "file": "assets/live_videos/live_clingy_3.mp4",
+        "mood": "clingy",
+        "duration": 9.96,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "揉揉臉頰脖子，享受得歪著頭撒嬌"
+      },
+      {
+        "file": "assets/live_videos/live_clingy_4.mp4",
+        "mood": "clingy",
+        "duration": 3.38,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "在樓梯口跟娃娃一起探頭偷看你"
+      },
+      {
+        "file": "assets/live_videos/live_clingy_5.mp4",
+        "mood": "clingy",
+        "duration": 8.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "乖乖坐在沙發旁歪頭專心看著你"
+      },
+      {
+        "file": "assets/media/clingy_1.mp4",
+        "mood": "clingy",
+        "duration": 5.0,
+        "w": 720,
+        "h": 1280,
+        "audio": true,
+        "featured": false,
+        "caption": "最喜歡被你摸摸頭跟抓下巴了"
+      },
+      {
+        "file": "assets/media/clingy_2.mp4",
+        "mood": "clingy",
+        "duration": 5.0,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "撒嬌討摸摸，眼睛舒服到瞇起來"
+      },
+      {
+        "file": "assets/media/clingy_3.mp4",
+        "mood": "clingy",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "靠過來黏著你不想分開"
+      },
+      {
+        "file": "assets/media/clingy_4.mp4",
+        "mood": "clingy",
+        "duration": 5.0,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "輕輕抓一抓就開心地露出飛機耳"
+      },
+      {
+        "file": "assets/media/clingy_5.mp4",
+        "mood": "clingy",
+        "duration": 5.03,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "用溫柔的眼神直直望著你撒嬌"
+      },
+      {
+        "file": "assets/media/clingy_6.mp4",
+        "mood": "clingy",
+        "duration": 2.6,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "只要你的手伸過來就會乖乖靠上去"
+      }
+    ],
+    "snack": [
+      {
+        "file": "assets/live_videos/live_snack_1.mp4",
+        "mood": "snack",
+        "duration": 7.36,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "雙眼發亮盯著鏡頭，一口咬住手上的肉乾！"
+      },
+      {
+        "file": "assets/live_videos/live_snack_2.mp4",
+        "mood": "snack",
+        "duration": 3.45,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "把下巴靠在餐桌邊，一臉期待等開飯"
+      },
+      {
+        "file": "assets/live_videos/live_snack_3.mp4",
+        "mood": "snack",
+        "duration": 9.0,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "趴在地上認真卡滋卡滋吃飼料"
+      },
+      {
+        "file": "assets/live_videos/live_snack_4.mp4",
+        "mood": "snack",
+        "duration": 9.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "端正坐好抬頭直盯著零食，超級乖！"
+      },
+      {
+        "file": "assets/media/snack_1.mp4",
+        "mood": "snack",
+        "duration": 3.61,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "聽到零食袋的聲音馬上鎖定目標！"
+      },
+      {
+        "file": "assets/media/snack_2.mp4",
+        "mood": "snack",
+        "duration": 5.0,
+        "w": 720,
+        "h": 1280,
+        "audio": true,
+        "featured": false,
+        "caption": "眼神直勾勾盯著好吃的肉乾"
+      },
+      {
+        "file": "assets/media/snack_3.mp4",
+        "mood": "snack",
+        "duration": 3.61,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "卡滋卡滋享受最愛的點心時光"
+      },
+      {
+        "file": "assets/media/snack_4.mp4",
+        "mood": "snack",
+        "duration": 3.71,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "只要有零食，摩卡永遠最專心最乖"
+      },
+      {
+        "file": "assets/media/snack_5.mp4",
+        "mood": "snack",
+        "duration": 2.9,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "舔舔鼻子，這一口真的太香了！"
+      },
+      {
+        "file": "assets/media/snack_6.mp4",
+        "mood": "snack",
+        "duration": 4.3,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "迫不及待想吃下一口零食啦"
+      },
+      {
+        "file": "assets/media/snack_7.mp4",
+        "mood": "snack",
+        "duration": 2.16,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "為了最愛的美食乖乖坐好等待"
+      },
+      {
+        "file": "assets/media/snack_8.mp4",
+        "mood": "snack",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "一口接一口吃得超滿足！"
+      }
+    ],
+    "excited": [
+      {
+        "file": "assets/live_videos/live_excited_1.mp4",
+        "mood": "excited",
+        "duration": 5.3,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "在走廊開心地一路小跑步朝你衝過來！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_2.mp4",
+        "mood": "excited",
+        "duration": 8.1,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "在狗狗公園大草地上自由奔跑超開心！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_3.mp4",
+        "mood": "excited",
+        "duration": 1.94,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "穿好胸背帶抬頭看你，迫不及待想出門！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_4.mp4",
+        "mood": "excited",
+        "duration": 5.45,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "從陽光陽台小跑步進屋找你玩！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_5.mp4",
+        "mood": "excited",
+        "duration": 7.11,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "在戶外戴著胸背帶開心吐舌笑！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_6.mp4",
+        "mood": "excited",
+        "duration": 8.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "在格子小被被上超認真挖床整理小窩！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_7.mp4",
+        "mood": "excited",
+        "duration": 7.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "在翠綠草地上開心坐著探索公園！"
+      },
+      {
+        "file": "assets/live_videos/live_excited_8.mp4",
+        "mood": "excited",
+        "duration": 4.5,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": true,
+        "caption": "在公園步道上邁開大步開心散步！"
+      },
+      {
+        "file": "assets/media/excited_1.mp4",
+        "mood": "excited",
+        "duration": 1.91,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "活力滿滿，開心地跑跳玩耍中！"
+      },
+      {
+        "file": "assets/media/excited_10.mp4",
+        "mood": "excited",
+        "duration": 5.02,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "準備出發散步探險囉！"
+      },
+      {
+        "file": "assets/media/excited_2.mp4",
+        "mood": "excited",
+        "duration": 2.33,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "精力充沛地到處奔跑超開心"
+      },
+      {
+        "file": "assets/media/excited_3.mp4",
+        "mood": "excited",
+        "duration": 4.85,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "最喜歡出門放風和玩耍的時光！"
+      },
+      {
+        "file": "assets/media/excited_4.mp4",
+        "mood": "excited",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "每一步都踏得輕快又有朝氣"
+      },
+      {
+        "file": "assets/media/excited_5.mp4",
+        "mood": "excited",
+        "duration": 3.26,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "玩到超嗨，柴柴電力 100%！"
+      },
+      {
+        "file": "assets/media/excited_6.mp4",
+        "mood": "excited",
+        "duration": 4.8,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "聞聞看看，世界到處都好有趣"
+      },
+      {
+        "file": "assets/media/excited_7.mp4",
+        "mood": "excited",
+        "duration": 5.01,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "一說到玩耍就眼睛發亮衝過來"
+      },
+      {
+        "file": "assets/media/excited_8.mp4",
+        "mood": "excited",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "在陽光下盡情奔跑的快樂瞬間"
+      },
+      {
+        "file": "assets/media/excited_9.mp4",
+        "mood": "excited",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "尾巴捲高高，開心到停不下來！"
+      }
+    ],
+    "happy": [
+      {
+        "file": "assets/live_videos/live_happy_1.mp4",
+        "mood": "happy",
+        "duration": 2.57,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "吹風兜風露出招牌柴犬開心微笑！"
+      },
+      {
+        "file": "assets/live_videos/live_happy_2.mp4",
+        "mood": "happy",
+        "duration": 8.81,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "窩在奶油色沙發椅上溫柔笑看鏡頭"
+      },
+      {
+        "file": "assets/live_videos/live_happy_3.mp4",
+        "mood": "happy",
+        "duration": 1.81,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "兩隻柴柴在電風扇旁邊吹風乘涼好愜意"
+      },
+      {
+        "file": "assets/media/happy_1.mp4",
+        "mood": "happy",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "露出招牌柴犬燦爛微笑！"
+      },
+      {
+        "file": "assets/media/happy_2.mp4",
+        "mood": "happy",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "只要跟你在一起就好開心"
+      },
+      {
+        "file": "assets/media/happy_3.mp4",
+        "mood": "happy",
+        "duration": 2.6,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "笑得眼睛彎彎，療癒度滿分"
+      },
+      {
+        "file": "assets/media/happy_4.mp4",
+        "mood": "happy",
+        "duration": 3.6,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "好心情藏都藏不住的可愛笑容"
+      },
+      {
+        "file": "assets/media/happy_5.mp4",
+        "mood": "happy",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "開心吐舌微笑，融化一整天的疲憊"
+      },
+      {
+        "file": "assets/media/happy_6.mp4",
+        "mood": "happy",
+        "duration": 5.0,
+        "w": 406,
+        "h": 720,
+        "audio": true,
+        "featured": false,
+        "caption": "陽光和笑容都一樣溫暖"
+      }
+    ],
+    "sleepy": [
+      {
+        "file": "assets/live_videos/live_sleepy_1.mp4",
+        "mood": "sleepy",
+        "duration": 3.32,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "窩在米色沙發上瞇著眼微笑打盹"
+      },
+      {
+        "file": "assets/live_videos/live_sleepy_2.mp4",
+        "mood": "sleepy",
+        "duration": 3.4,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": true,
+        "caption": "蜷在白色毛茸茸小床裡安心休息"
+      },
+      {
+        "file": "assets/media/sleepy_1.mp4",
+        "mood": "sleepy",
+        "duration": 2.84,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "眼皮重重的，準備進入夢鄉⋯⋯"
+      },
+      {
+        "file": "assets/media/sleepy_2.mp4",
+        "mood": "sleepy",
+        "duration": 3.06,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "窩在舒服的小角落安心打盹"
+      },
+      {
+        "file": "assets/media/sleepy_3.mp4",
+        "mood": "sleepy",
+        "duration": 4.75,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "慢慢呼吸，睡得好香好安穩"
+      },
+      {
+        "file": "assets/media/sleepy_4.mp4",
+        "mood": "sleepy",
+        "duration": 4.18,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "捲成一顆溫暖的小柴球睡覺中"
+      },
+      {
+        "file": "assets/media/sleepy_5.mp4",
+        "mood": "sleepy",
+        "duration": 5.03,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "累了就閉上眼睛休息一下吧 ZzZ"
+      },
+      {
+        "file": "assets/media/sleepy_6.mp4",
+        "mood": "sleepy",
+        "duration": 4.87,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "睡到完全放鬆，超有安全感"
+      },
+      {
+        "file": "assets/media/sleepy_7.mp4",
+        "mood": "sleepy",
+        "duration": 3.27,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "午后小睡時光，陪你一起放空"
+      },
+      {
+        "file": "assets/media/sleepy_8.mp4",
+        "mood": "sleepy",
+        "duration": 3.5,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "輕輕呼氣，做著有肉乾的美夢"
+      },
+      {
+        "file": "assets/media/sleepy_9.mp4",
+        "mood": "sleepy",
+        "duration": 2.46,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "安安穩穩地熟睡中，晚安摩卡"
+      }
+    ],
+    "sad": [
+      {
+        "file": "assets/media/sad_1.mp4",
+        "mood": "sad",
+        "duration": 3.06,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "耳朵微微垂下，想要你抱抱安慰"
+      },
+      {
+        "file": "assets/media/sad_2.mp4",
+        "mood": "sad",
+        "duration": 3.8,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "露出一臉委屈的小眼神偷看你"
+      },
+      {
+        "file": "assets/media/sad_3.mp4",
+        "mood": "sad",
+        "duration": 2.08,
+        "w": 720,
+        "h": 406,
+        "audio": true,
+        "featured": false,
+        "caption": "只要你摸摸我，我就會馬上打起精神喔"
+      }
+    ]
+  }
+}
